@@ -16,7 +16,7 @@ body.embedded{background:#0d0d10;min-height:0}body.embedded .shell{padding:0 0 2
 <style>
 .tracker-photo{margin:16px 0;padding:16px;border:1px solid #7c543f;border-radius:15px;background:#241d1d}.tracker-photo h3{color:var(--gold);font-size:18px;margin:0 0 10px}.tracker-photo-actions{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:10px}.tracker-photo-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:10px 13px;border:1px solid #875748;border-radius:10px;background:#50272c;color:#fff1e4;font-size:14px;cursor:pointer}.tracker-photo-button:focus-within{outline:2px solid var(--gold);outline-offset:2px}.tracker-photo button:disabled{opacity:.55;cursor:wait}.tracker-photo #photoDraft{margin-top:12px}.tracker-photo #photoDraft>form>label{margin-top:10px}.tracker-photo #photoDraft button{width:100%}
 </style>
-<style>.micro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0}.micro-grid small{display:block;font-size:12px;color:inherit;opacity:.8}.micro-grid>*{min-width:0;overflow-wrap:anywhere}.micro-grid input{font-size:16px;min-height:44px;width:100%;box-sizing:border-box}</style><link rel="stylesheet" href="./bronze-theme.css?v=131"><style>
+<style>.micro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0}.micro-grid small{display:block;font-size:12px;color:inherit;opacity:.8}.micro-grid>*{min-width:0;overflow-wrap:anywhere}.micro-grid input{font-size:16px;min-height:44px;width:100%;box-sizing:border-box}</style><link rel="stylesheet" href="./bronze-theme.css?v=132"><style>
 html{-webkit-text-size-adjust:100%}
 .help,.note,.unit,.tracker-food small,.tracker-entry small{font-size:.875rem}
 .tracker-food-actions{display:flex;flex-wrap:wrap}
@@ -63,7 +63,7 @@ html{-webkit-text-size-adjust:100%}
 #fitnessRecipes select, #fitnessRecipes button, #fitnessRecipes summary {min-height:44px;font-size:1rem}
 #fitnessRecipes summary {display:list-item;padding-block:10px}
 #fitnessRecipes button {max-width:100%;white-space:normal}
-</style><link rel="stylesheet" href="./protein-calculator.css?v=131"></head>
+</style><link rel="stylesheet" href="./protein-calculator.css?v=132"></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><span class="monogram" aria-hidden="true">M</span><div><strong>COACH <em>MARCO</em></strong><small>CALISTHENICS</small></div></div><select id="language" aria-label="Language"><option value="it">🇮🇹 IT</option><option value="de">🇩🇪 DE</option><option value="en">🇬🇧 EN</option></select></header>
 <section class="hero"><div class="eyebrow" id="eyebrow">DISCIPLINA • COSTANZA • RISULTATI</div><h1 id="heroTitle">Nutrizione personalizzata</h1><p id="heroText"></p></section>
@@ -110,8 +110,8 @@ html{-webkit-text-size-adjust:100%}
 <footer class="footer" id="footer"></footer>
 </main>
 <script>window.CoachNutritionStorage={ready:Promise.resolve(false)};</script>
-<script src="./data-backup.js?v=131"></script>
-<script src="./nutrition-storage.js?v=131"></script>
+<script src="./data-backup.js?v=132"></script>
+<script src="./nutrition-storage.js?v=132"></script>
 <script>
 (async()=>{'use strict';
 if (!window.CoachNutritionStorage?.getItem) {
@@ -149,10 +149,10 @@ function renderBody(){const t=translations[lang],p=profile(),body=document.getEl
 window.addEventListener('coach-protein-change',renderBody);langInput.addEventListener('change',()=>{lang=langInput.value;save();renderLabels();renderBody()});if(embedded){const report=()=>parent.postMessage({kind:'coach-nutrition-height',height:Math.ceil(document.body.getBoundingClientRect().height)},location.origin);new ResizeObserver(report).observe(document.body);window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.kind!=='coach-language'||!['it','de','en'].includes(event.data.lang))return;lang=event.data.lang;langInput.value=lang;save();renderLabels();renderBody();report()});setTimeout(report,0)}for(const id of ids){refs[id].addEventListener('change',()=>{save();renderBody()});if(['age','weight','height'].includes(id))refs[id].addEventListener('input',()=>{if(id==='weight')weightUpdatedAt=Date.now();save();renderBody()})}renderLabels();renderBody();
 })();
 </script>
-<script src="./barcode-scanner.js?v=131"></script>
-<script src="./protein-calculator.js?v=131"></script>
-<script src="./food-data.js?v=131"></script><script src="./micronutrients.js?v=131"></script><script src="./fitness-recipes.js?v=131"></script><script src="./marco-waffles.js?v=131"></script><script src="./food-tracker.js?v=131"></script>
-<script src="./daily-meals.js?v=131"></script>
-<script src="./recomposition-rules.js?v=131"></script>
-<script src="./recomposition-ui.js?v=131"></script>
+<script src="./barcode-scanner.js?v=132"></script>
+<script src="./protein-calculator.js?v=132"></script>
+<script src="./food-data.js?v=132"></script><script src="./micronutrients.js?v=132"></script><script src="./fitness-recipes.js?v=132"></script><script src="./marco-waffles.js?v=132"></script><script src="./food-tracker.js?v=132"></script>
+<script src="./daily-meals.js?v=132"></script>
+<script src="./recomposition-rules.js?v=132"></script>
+<script src="./recomposition-ui.js?v=132"></script>
 </body></html>

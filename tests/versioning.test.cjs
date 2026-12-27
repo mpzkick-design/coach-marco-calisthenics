@@ -15,3 +15,13 @@ test('index carica version.js e offline versionato',()=>{
  const s=fs.readFileSync(path.join(root,'index.html'),'utf8');
  assert.ok(s.includes(`./version.js?v=${version}`));assert.ok(s.includes(`./offline.js?v=${version}`));
 });
+
+// A duplicate cache.addAll entry can invalidate service-worker installation.
+test('precache senza duplicati e risorse esistenti',()=>{
+ const sw=fs.readFileSync(path.join(root,'coach-sw.js'),'utf8');
+ const list=sw.match(/const SHELL = \[([\s\S]*?)\];/)[1];
+ const paths=[...list.matchAll(/'([^']+)'/g)].map(m=>m[1]);
+ assert.ok(paths.length>=30);
+ assert.strictEqual(new Set(paths).size,paths.length,'duplicato in SHELL');
+ for(const p of paths)assert.ok(fs.existsSync(path.join(root,p.split('?')[0])),p+' assente');
+});

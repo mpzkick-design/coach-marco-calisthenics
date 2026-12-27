@@ -32,6 +32,6 @@ accessi omaggio admin. Le chiamate `/api/...` e `/signin-with-chatgpt`
 daranno errore: l'app gira con i dati locali del dispositivo.
 
 ## Versioning (correzione 7)
-Unica versione per tutta l'app: `version.js` (`APP_VERSION`, ora **131**). Tutte le query `?v=` e il nome cache del service worker (`coach-marco-workout-v131`) coincidono con quel numero.
+Unica versione per tutta l'app: `version.js` (`APP_VERSION`, ora **132**). Tutte le query `?v=` e il nome cache del service worker (`coach-marco-workout-v131`) coincidono con quel numero.
 Nuova release in un passo: `node tests/bump-version.mjs <numero>`, poi `node --test tests/versioning.test.cjs`, commit e Run workflow in Actions. Il test fallisce se una query o la cache differiscono.
-L'app aperta mostra "Nuova versione disponibile · Tocca per aggiornare" (IT/DE/EN) quando il service worker nuovo è pronto; la versione è visibile nell'intestazione (CALISTHENICS · v131).
+L'app aperta mostra "Nuova versione disponibile · Tocca per aggiornare" (IT/DE/EN) quando il service worker nuovo è pronto; la versione è visibile nell'intestazione (CALISTHENICS · v132).
