@@ -9,7 +9,7 @@ const key = 'coachMarcoFoodTrackerV1';
 const scoped = key + ':profile:user:alice';
 const seed = '{"favorites":["orange"]}';
 
-async function device({state, local, legacy, fail = false, backup = true, cloudStatus}) {
+async function device({state, local, legacy, fail = false, backup = true, cloudStatus, identifyStatus, putStatus}) {
   const {window} = new JSDOM('<main></main>', {url: 'https://coach.test/nutrition.html', runScripts: 'outside-only', virtualConsole: new VirtualConsole()});
   Object.defineProperty(window, 'crypto', {value: webcrypto});
   window.TextEncoder = TextEncoder;
@@ -22,8 +22,10 @@ async function device({state, local, legacy, fail = false, backup = true, cloudS
   let session = 'alice';
   const requests = [];
   window.fetch = async (path, options) => {
-    if (path === '/api/account/training') return session
-      ? Response.json({userKey: session}) : new Response(null, {status: 401});
+    if (path === '/api/account/training') {
+      if (identifyStatus) return new Response('<html>not found</html>', {status: identifyStatus});
+      return session ? Response.json({userKey: session}) : new Response(null, {status: 401});
+    }
     if (cloudStatus) return new Response(null, {status: cloudStatus});
     if (offline) throw Error('network unavailable');
     if (!session) return new Response(null, {status: 401});
@@ -38,6 +40,7 @@ async function device({state, local, legacy, fail = false, backup = true, cloudS
       }
       return Response.json({userKey: session, ...current});
     }
+    if (putStatus) return new Response(null, {status: putStatus});
     const operation = JSON.parse(options.body);
     requests.push(operation);
     if (operation.baseRevision !== current.revision || operation.expectedOwner !== session) return new Response(null, {status: 409});
@@ -152,7 +155,7 @@ test('missing cloud endpoint is visible even without the backup helper and keeps
   const phone = await device({state: {}, local: seed, backup: false, cloudStatus: 404});
   try {
     assert.match(phone.status(), /Servizio cloud non disponibile/);
-    assert.equal(phone.window.document.querySelector('button').textContent, 'Sincronizza ora');
+    assert.equal(phone.window.document.querySelector('button').textContent, 'Riprova');
     assert.equal(phone.window.localStorage.getItem(scoped), seed);
   } finally { phone.window.close(); }
 });
@@ -225,4 +228,46 @@ test('duplicate session identifiers across dates block auto-merge',async()=>{
     assert.equal(state.diary.payload,content('2026-11-21'));
     assert.equal(tablet.window.localStorage.getItem(scoped),content('2026-11-22'));
   }finally{phone.window.close();tablet.window.close()}
+});
+
+
+test('absent backend (GitHub Pages) keeps the diary usable locally with an honest retry state', async () => {
+  const phone = await device({state: {}, backup: false, identifyStatus: 404});
+  try {
+    assert.match(phone.status(), /Servizio cloud non disponibile/);
+    assert.equal(phone.window.document.querySelector('button').textContent, 'Riprova');
+    const storage = phone.window.CoachNutritionStorage;
+    storage.getItem(key);
+    storage.setItem(key, seed);
+    assert.equal(storage.getItem(key), seed);
+    assert.equal(phone.window.localStorage.getItem(key + ':profile:guest'), seed);
+    phone.window.document.querySelector('button').click();
+    await new Promise(resolve => setTimeout(resolve, 50));
+    assert.match(phone.status(), /Servizio cloud non disponibile/);
+    assert.equal(storage.getItem(key), seed);
+  } finally { phone.window.close(); }
+});
+
+test('a payload rejected by the cloud is reported as rejected, local diary preserved', async () => {
+  const phone = await device({state: {}, local: seed, backup: false, putStatus: 400});
+  try {
+    assert.match(phone.status(), /rifiutato i dati/);
+    assert.equal(phone.window.document.querySelector('button').textContent, 'Riprova');
+    assert.equal(phone.window.localStorage.getItem(scoped), seed);
+  } finally { phone.window.close(); }
+});
+
+test('repeated saves do not postpone sync forever', async () => {
+  const state = {};
+  const phone = await device({state, local: seed, backup: false});
+  try {
+    const storage = phone.window.CoachNutritionStorage;
+    storage.getItem(key);
+    for (let i = 0; i < 10; i++) {
+      storage.setItem(key, JSON.stringify({favorites: ['food-' + i]}));
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    await phone.sync('Sincronizzato');
+    assert.ok(state.diary.revision >= 2);
+  } finally { phone.window.close(); }
 });
