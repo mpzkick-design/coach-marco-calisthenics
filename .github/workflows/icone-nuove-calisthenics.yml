@@ -1,0 +1,91 @@
+name: Icone nuove anatomiche Calisthenics, pubblica su GitHub Pages
+
+on:
+  push:
+    paths:
+      - '.github/workflows/icone-nuove-calisthenics.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: icone-nuove-calisthenics
+  cancel-in-progress: false
+
+jobs:
+  icone-e-pubblica:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scarica e installa icone nuove, bump v133
+        run: |
+          set -e
+          curl -fL -o /tmp/icone.zip "https://muse.ai/files/1426036990604179/1492854822252062/13lhgacuu2zggo4qso3e6sq5/icone-calisthenics.zip"
+          unzip -o -q /tmp/icone.zip -d /tmp/icone
+          mkdir -p icons
+          cp /tmp/icone/calisthenics/icon-512.png icons/icon-512.png
+          cp /tmp/icone/calisthenics/icon-192.png icons/icon-192.png
+          cp /tmp/icone/calisthenics/icon-180.png icons/icon-180.png
+          cp /tmp/icone/calisthenics/icon-maskable-512.png icons/icon-maskable-512.png
+          cp /tmp/icone/calisthenics/favicon-32.png icons/favicon-32.png
+          cp /tmp/icone/calisthenics/favicon.ico favicon.ico
+          python3 - <<'PY'
+          import re, pathlib
+          # bump versione: qualunque ?v=NNN e cache -> 133
+          for f in ['index.html','nutrition.html','atlante/index.html','biomechanics/index.html','muscle-atlas/index.html','coach-sw.js']:
+              p=pathlib.Path(f)
+              if p.exists():
+                  s=p.read_text()
+                  s=re.sub(r'\?v=[A-Za-z0-9_-]+','?v=133',s)
+                  s=re.sub(r'coach-marco-workout-v\d+','coach-marco-workout-v133',s)
+                  p.write_text(s)
+          pathlib.Path('version.js').write_text("// Unica fonte di versione dell'app. Per una nuova release: node tests/bump-version.mjs <numero>\nwindow.APP_VERSION='133';\n")
+          # favicon: sostituisci data-uri rossa CM con icona nuova
+          p=pathlib.Path('index.html'); s=p.read_text()
+          s=re.sub(r'<link rel="icon" href="data:image/svg\+xml,[^"]*">','<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">',s)
+          p.write_text(s)
+          print('bump e favicon ok')
+          PY
+          grep -o "APP_VERSION='133'" version.js
+          grep -o 'favicon-32.png' index.html | head -1
+          ls -la icons/
+
+      - name: Committa icone e versione
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icons/ favicon.ico version.js index.html nutrition.html atlante/index.html biomechanics/index.html muscle-atlas/index.html coach-sw.js
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica da committare."
+          else
+            git commit -m "Icone nuove anatomiche muscle-up, v133"
+            git push
+          fi
+
+      - name: Prepara il sito (solo client)
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='_site/' \
+            --exclude='server/' --exclude='drizzle/' --exclude='tests/' --exclude='docs/' \
+            --exclude='package.json' --exclude='README.md' --exclude='calisthenics-v129-parte-*.zip' ./ _site/
+          test -f _site/index.html
+          test -f _site/icons/icon-512.png
+          test -f _site/favicon.ico
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
