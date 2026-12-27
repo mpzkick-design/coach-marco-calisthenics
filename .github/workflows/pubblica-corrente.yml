@@ -1,0 +1,53 @@
+name: Pubblica versione corrente su GitHub Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pubblica-corrente.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pubblica-corrente
+  cancel-in-progress: false
+jobs:
+  pubblica:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verifica versione e cache
+        run: node --test tests/versioning.test.cjs
+      - name: Prepara il client
+        run: |
+          mkdir _site
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='_site/' \
+            --exclude='server/' --exclude='drizzle/' --exclude='tests/' --exclude='docs/' \
+            --exclude='package*.json' --exclude='README.md' --exclude='*.zip' --exclude='.env*' ./ _site/
+          test -s _site/index.html
+          test -s _site/version.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Controlla intestazione online in Chrome
+        env:
+          URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          v=$(node -p "global.window={}; require('./version.js'); window.APP_VERSION")
+          for i in 1 2 3 4 5; do
+            if timeout 35s google-chrome --headless --disable-gpu --user-data-dir="$RUNNER_TEMP/check-$i" --virtual-time-budget=5000 --dump-dom "$URL?check=$GITHUB_SHA-$i" > "$RUNNER_TEMP/page.html" && grep -Fq "<small>CALISTHENICS · v$v</small>" "$RUNNER_TEMP/page.html"; then
+              echo "Verificato CALISTHENICS · v$v su $URL"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
