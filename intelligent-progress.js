@@ -218,7 +218,16 @@ const IntelligentProgress = (() => {
     target.replaceChildren(weekly, comparisons, records);
   }
 
-  return {analyze, mount};
+  // Single source of truth for completed-workout counters (Progress, program, Arena).
+  // floors: totals already shown elsewhere (legacy history length, per-program counts,
+  // server Arena total) so the unified number never drops below what the user saw.
+  function completedCount(history, programs, rules, floors = []) {
+    const sessions = collect(history ?? [], programs ?? [], rules);
+    const floor = Math.max(0, ...floors.filter(value => Number.isFinite(value) && value > 0));
+    return Math.max(sessions.length, floor);
+  }
+
+  return {analyze, mount, collect, completedCount};
 })();
 
 if (typeof module !== 'undefined') module.exports = IntelligentProgress;
