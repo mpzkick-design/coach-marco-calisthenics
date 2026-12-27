@@ -33,7 +33,7 @@ const SmartBuilder = (() => {
  const gears=['wall','bar','lowbar','bars','vest','dumbbell','barbell','bench','inclineBench','declineBench','rack','machine','cable'];
  const groups=['push','pull','legs','core','skills'];
  const label=k=>w()[k]||t()[k==='skills'?'skill':k]||k;
- const dateLabel=(p,offset=0)=>new Intl.DateTimeFormat(locale(),{weekday:'short',day:'2-digit',month:'2-digit',timeZone:'UTC'}).format(new Date(SmartRules.dateAt(p.profile.startDate,offset)+'T12:00:00Z'));
+ const dateLabel=(p,offset=0)=>new Intl.DateTimeFormat(locale(),{weekday:'short',day:'2-digit',month:'2-digit',timeZone:'UTC'}).format(new Date(SmartRules.effectiveDate(p,offset)+'T12:00:00Z'));
  const dayName=n=>new Intl.DateTimeFormat(locale(),{weekday:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2024,0,1+n)));
  let state=null,loading=null,activeId=null,position=null,page=0,editing=false,newId=null,replaceIndex=null,gearFilter='all',saveTimer,flushing=null,editCount=0,savedCount=0,status='',conflict=null,localChoice=false,profileDraft=null;
  const key=()=>state?.userKey?'cm-smart-v2:'+state.userKey:null;
@@ -88,7 +88,7 @@ const SmartBuilder = (() => {
      else conflict={local:saved,remote:clone(state)};
     }
    }
-   if(!state.programs.some(p=>p.id===activeId)){activeId=state.programs.at(-1)?.id||null;position=null;page=0;}
+   if(!state.programs.some(p=>p.id===activeId)){activeId=state.programs.at(-1)?.id||null;position=null;page=0;}const cur=current();if(cur){const np=SmartRules.nextPosition(cur);if(page+14<=np)page=Math.floor(np/14)*14;}
    newId=null;editing=false;localWrite();
    if(status==='pending'&&!localChoice)flush();
   }catch{state='failed';}finally{loading=null;redraw();}})();return loading;
@@ -101,7 +101,7 @@ const SmartBuilder = (() => {
  ${numberInput('age',p.age,18,100)}${numberInput('height',p.height,100,250,.1)}${numberInput('weight',p.weight,30,350,.1)}
  ${select('level',p.level??data.level,tr().levels.map((x,i)=>[i,x]))}${select('goal',p.goal||'mass',['mass','strength','loss','endurance','skill'].map(x=>[x,t()[x]]))}
  ${select('mode',p.mode||'hybrid',['calisthenics','bodybuilding','hybrid'].map(x=>[x,w()[x]]))}
- <label>${w().startDate}<input type="date" name="startDate" value="${safe(p.startDate||SmartRules.localDate())}" required></label>
+ <label>${w().startDate}<input type="date" name="startDate" value="${safe(editing?p.startDate:(!p.startDate||p.startDate<SmartRules.localDate()?SmartRules.localDate():p.startDate))}" required></label>
  ${select('schedule',p.schedule||'alternate',[['alternate',advanced?advancedText().automatic:w().alternate],['manual',w().manual]])}${numberInput('weeks',p.weeks??8,1,12)}${numberInput('minutes',p.minutes??45,15,180)}
  ${select('style',p.style||'full',['full','split'].map(x=>[x,t()[x]]))}</div>
  <div id="smartWeekdays" ${p.schedule==='manual'?'':'hidden'}>${checks('weekdays',[0,1,2,3,4,5,6],p.weekdays||[],dayName)}</div>
@@ -270,7 +270,7 @@ const SmartBuilder = (() => {
    await flush();
   }
  }
- async function submit(e){e.preventDefault();if(e.target.id!=='smartProfile'||(!newId&&!editing)||e.target!==$('smartProfile')||!e.target.reportValidity())return;const profile=readProfile(e.target);if(!SmartRules.validDate(profile.startDate))return;const advanced=SmartRules.isAdvancedFull(profile);
+ async function submit(e){e.preventDefault();if(e.target.id!=='smartProfile'||(!newId&&!editing)||e.target!==$('smartProfile')||!e.target.reportValidity())return;const profile=readProfile(e.target);if(!SmartRules.validDate(profile.startDate))return;if(!editing&&profile.startDate<SmartRules.localDate())profile.startDate=SmartRules.localDate();const advanced=SmartRules.isAdvancedFull(profile);
   if(!advanced&&profile.schedule==='manual'&&!profile.weekdays.length){status='noDays';showStatus();return;}
   if(advanced&&profile.schedule==='manual'&&profile.weekdays.length!==4){status=advancedText().days;showStatus();return;}
   const sessions=SmartRules.generate(builderCatalog(),profile);
@@ -342,12 +342,12 @@ const SmartBuilder = (() => {
    .filter(day => Number.isInteger(day) && day >= 0 && day < weeks * 7 && !completed.has(day))
    .sort((a, b) => a - b);
   const upcoming = SmartRules.validDate(startDate)
-   ? scheduled.filter(day => SmartRules.dateAt(startDate, day) >= today)
+   ? scheduled.filter(day => SmartRules.effectiveDate(program, day, today) >= today)
    : [];
   const offset = upcoming[0];
   let next = null;
   if (offset !== undefined) {
-   const date = SmartRules.dateAt(startDate, offset);
+   const date = SmartRules.effectiveDate(program, offset, today);
    const relative = date === today ? 'today' : date === tomorrow ? 'tomorrow' : null;
    next = {relative, label: dateLabel(program, offset)};
   }
