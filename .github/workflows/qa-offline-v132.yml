@@ -1,0 +1,203 @@
+name: Collaudo offline Calisthenics v132
+on:
+  push:
+    branches: [qa-offline-v132-20261227]
+    paths: ['.github/workflows/qa-offline-v132.yml']
+permissions:
+  contents: write
+  actions: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Correggi cache e allinea versione in copia di prova
+        run: |
+          set -eu
+          BASE=c4074f575d518e16eb815944688ecbef8f381a6a
+          git fetch --depth=1 origin main
+          test "$(git rev-parse origin/main)" = "$BASE"
+          test "$(git hash-object coach-sw.js)" = 20a880f4df560b0a3226a08516b60a69f0ac3a05
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('coach-sw.js')
+          s=p.read_text()
+          old="'./index.html', './index.html'"
+          assert s.count(old)==1
+          s=s.replace(old,"'./index.html'")
+          old="const shell = SHELL.some(p=> (url.pathname+url.search).endsWith(p.slice(1)));"
+          assert s.count(old)==1
+          s=s.replace(old,"const indexURL = new URL('./index.html', self.registration.scope);\n const directoryURL = new URL('./', self.registration.scope);\n const rootNavigation = request.mode==='navigate' && (url.pathname===directoryURL.pathname || url.pathname===indexURL.pathname);\n const shell = rootNavigation || SHELL.some(p=> (url.pathname+url.search).endsWith(p.slice(1)));")
+          old="const saved=await cache.match(request);\n   if(saved)return saved;\n   throw error;"
+          assert s.count(old)==1
+          s=s.replace(old,"const saved=await cache.match(request) || (rootNavigation ? await cache.match(indexURL.href) : undefined);\n   if(saved)return saved;\n   throw error;")
+          p.write_text(s)
+          p=Path('README.md')
+          s=p.read_text()
+          assert s.count('ora **131**')==1
+          p.write_text(s.replace('ora **131**','ora **132**').replace('CALISTHENICS · v131','CALISTHENICS · v132'))
+          p=Path('tests/versioning.test.cjs')
+          s=p.read_text()
+          s += """
+          // A duplicate cache.addAll entry can invalidate service-worker installation.
+          test('precache senza duplicati e risorse esistenti',()=>{
+           const sw=fs.readFileSync(path.join(root,'coach-sw.js'),'utf8');
+           const list=sw.match(/const SHELL = \\[([\\s\\S]*?)\\];/)[1];
+           const paths=[...list.matchAll(/'([^']+)'/g)].map(m=>m[1]);
+           assert.ok(paths.length>=30);
+           assert.strictEqual(new Set(paths).size,paths.length,'duplicato in SHELL');
+           for(const p of paths)assert.ok(fs.existsSync(path.join(root,p.split('?')[0])),p+' assente');
+          });
+          """
+          p.write_text(s)
+          PY
+          node tests/bump-version.mjs 132
+          node --check coach-sw.js
+          node --test tests/versioning.test.cjs
+          git diff --check
+          git diff --stat
+      - name: Installa Chromium per il test
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Verifica apertura reale online e offline su URL directory e index
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          from playwright.sync_api import sync_playwright,TimeoutError
+          import threading, functools, subprocess, tempfile, shutil, socket, re
+          BASE='c4074f575d518e16eb815944688ecbef8f381a6a'
+          root=Path.cwd()
+          files=['index.html','nutrition.html','atlante/index.html','biomechanics/index.html','muscle-atlas/index.html','coach-sw.js','version.js']
+          new={n:(root/n).read_bytes() for n in files}
+          old={n:subprocess.check_output(['git','show',BASE+':'+n]) for n in files}
+          prior=dict(old); prior['coach-sw.js']=old['coach-sw.js'].replace(b"'./index.html', './index.html'",b"'./index.html'")
+          def install(items):
+              for name,data in items.items(): (root/name).write_bytes(data)
+          temp=tempfile.TemporaryDirectory()
+          (Path(temp.name)/'coach-marco-calisthenics').symlink_to(root,target_is_directory=True)
+          class Handler(SimpleHTTPRequestHandler):
+              blocked=False
+              def do_GET(self):
+                  if Handler.blocked:
+                      self.close_connection=True
+                      try: self.connection.shutdown(socket.SHUT_RDWR)
+                      except OSError: pass
+                      return
+                  super().do_GET()
+              def end_headers(self):
+                  self.send_header('Cache-Control','no-store')
+                  super().end_headers()
+              def log_message(self,*args): pass
+          server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=temp.name))
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          url='http://127.0.0.1:'+str(server.server_port)+'/coach-marco-calisthenics/'
+          def ready(p,version):
+              p.wait_for_function("(v)=>window.APP_VERSION===String(v)",arg=version,timeout=60000)
+              p.evaluate("navigator.serviceWorker.register('./coach-sw.js')")
+              p.wait_for_function("""async (v)=>{const c=navigator.serviceWorker.controller;if(!c||c.state!=='activated')return false;const keys=await caches.keys();const name='coach-marco-workout-v'+v;if(!keys.includes(name)||keys.some(k=>k.startsWith('coach-marco-workout-')&&k!==name))return false;const cache=await caches.open(name);const i=await cache.match(new URL('./index.html',location.href));const j=await cache.match(new URL('./version.js?v='+v,location.href));return !!i&&!!j&&(await j.text()).includes("APP_VERSION='"+v+"'");}""",arg=str(version),timeout=120000)
+              print('Worker and cache active:',version,flush=True)
+          def screen(p,version):
+              p.wait_for_function("(v)=>window.APP_VERSION===String(v)&&document.querySelector('.brand small')?.textContent.includes('v'+v)",arg=version,timeout=30000)
+              assert p.locator('#homeTitle').count()==1
+              assert p.locator('#bottomNav button').count()>=4
+          def offline(ctx,label,marker=False):
+              Handler.blocked=True
+              ctx.set_offline(True)
+              try:
+                  for suffix in ['', 'index.html','?source=pwa']:
+                      # Close and reopen a fresh page every time; retain only origin storage.
+                      p=ctx.new_page()
+                      r=p.goto(url+suffix,wait_until='load',timeout=30000)
+                      assert r and r.status==200,(label,suffix,r.status if r else None)
+                      screen(p,132)
+                      assert p.evaluate("navigator.serviceWorker.controller?.state")=='activated'
+                      if marker: assert p.evaluate("localStorage.getItem('qa-offline-marker')")=='preserved'
+                      print(label,repr(suffix),'offline reopening OK, v132',flush=True)
+                      p.close()
+              finally:
+                  Handler.blocked=False
+                  ctx.set_offline(False)
+          def reopen_online(ctx,p):
+              p.goto(url,wait_until='domcontentloaded')
+              ready(p,132)
+              p.reload(wait_until='load')
+              ready(p,132)
+              screen(p,132)
+              p.close()
+          try:
+              with sync_playwright() as pw:
+                  b=pw.chromium.launch(args=['--no-sandbox'])
+                  # Real original v131, no training or account data, no production requests.
+                  install(old)
+                  ctx=b.new_context(viewport={'width':430,'height':932},reduced_motion='reduce')
+                  p=ctx.new_page()
+                  p.goto(url,wait_until='load')
+                  screen(p,131)
+                  p.evaluate("localStorage.setItem('qa-offline-marker','preserved')")
+                  try:
+                      p.wait_for_function("()=>!!navigator.serviceWorker.controller",timeout=12000)
+                      print('Baseline v131 unexpectedly has a controller; directory failure is tested separately by source.',flush=True)
+                  except TimeoutError:
+                      print('Baseline v131: no controlling worker after 12 s',flush=True)
+                  install(new)
+                  reopen_online(ctx,p)
+                  offline(ctx,'Upgrade from original v131',True)
+                  ctx.close()
+                  # Installed previous cache (synthetic v131 with duplicate removed) to test cache migration.
+                  install(prior)
+                  ctx=b.new_context(viewport={'width':430,'height':932},reduced_motion='reduce')
+                  p=ctx.new_page()
+                  p.goto(url,wait_until='load')
+                  ready(p,131)
+                  p.evaluate("localStorage.setItem('qa-offline-marker','preserved')")
+                  install(new)
+                  p.evaluate("async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()}")
+                  reopen_online(ctx,p)
+                  offline(ctx,'Upgrade from installed test v131',True)
+                  ctx.close()
+                  # Fresh install must serve the normal home URL even if never visited after going offline.
+                  install(new)
+                  ctx=b.new_context(viewport={'width':430,'height':932},reduced_motion='reduce')
+                  p=ctx.new_page()
+                  p.goto(url+'index.html',wait_until='load')
+                  ready(p,132)
+                  screen(p,132)
+                  p.close()
+                  offline(ctx,'Fresh installation')
+                  ctx.close()
+                  b.close()
+          finally:
+              install(new)
+              server.shutdown()
+              temp.cleanup()
+          PY
+      - name: Pubblica solo la correzione verificata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          BASE=c4074f575d518e16eb815944688ecbef8f381a6a
+          git fetch --depth=1 origin main
+          test "$(git rev-parse origin/main)" = "$BASE"
+          git checkout --detach "$BASE"
+          python3 - <<'PY'
+          import subprocess
+          expected={'index.html','nutrition.html','atlante/index.html','biomechanics/index.html','muscle-atlas/index.html','coach-sw.js','version.js','README.md','tests/versioning.test.cjs'}
+          changed=set(subprocess.check_output(['git','diff','--name-only'],text=True).splitlines())
+          assert changed==expected,(changed,expected)
+          PY
+          node --test tests/versioning.test.cjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- index.html nutrition.html atlante/index.html biomechanics/index.html muscle-atlas/index.html coach-sw.js version.js README.md tests/versioning.test.cjs
+          git commit -m "Fix offline install and directory navigation in Calisthenics v132"
+          git push origin HEAD:main
+          gh workflow run pubblica-corrente.yml --ref main --repo "$GITHUB_REPOSITORY"
