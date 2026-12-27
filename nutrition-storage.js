@@ -36,7 +36,8 @@
     });
     if (response.status === 401) throw Error('sign-in');
     if (response.status === 409) throw Error('conflict');
-    if (!response.ok) throw Error([404, 503].includes(response.status) ? 'unavailable' : 'sync');
+    if (!response.ok) throw Error([404, 503].includes(response.status) ? 'unavailable' :
+      [400, 403, 413].includes(response.status) ? 'rejected' : 'sync');
     const value = await response.json();
     if (value.userKey !== owner || !Number.isSafeInteger(value.revision) || value.revision < 0) throw Error('identity');
     return value;
@@ -167,6 +168,8 @@
       hash = combinedHash;
       refreshNeeded = !initialSync;
     }
+    // Keep a local archive of exactly what is about to be uploaded.
+    try { localStorage.setItem(revisionKey + ':archive:' + hash, before); } catch {}
     const operationId = metadata.pending?.hash === hash ? metadata.pending.operationId : crypto.randomUUID();
     localStorage.setItem(revisionKey, JSON.stringify({...metadata, pending: {hash, operationId}}));
     try {
@@ -184,7 +187,9 @@
   }
 
   function syncNow() {
-    if (!available || !owner || resolving) return Promise.resolve();
+    if (!available || resolving) return Promise.resolve();
+    if (!owner) return retryIdentify();
+    clearTimeout(syncTimer); syncTimer = null;
     if (working) { queued = true; return working; }
     syncState = 'pending';
     syncError = null;
@@ -212,10 +217,11 @@
   }
 
   function scheduleSync() {
-    clearTimeout(syncTimer);
+    // Keep the first timer: repeated saves must not postpone sync forever
+    // (that left the panel stuck on "Pending" with nothing ever sent).
     syncState = 'pending';
     renderSync();
-    if (owner) syncTimer = setTimeout(() => void syncNow(), 400);
+    if (owner && !syncTimer) syncTimer = setTimeout(() => { syncTimer = null; void syncNow(); }, 400);
   }
 
   async function resolveConflict(dataset, choice) {
@@ -262,11 +268,10 @@
   }
 
   function mountCloud(container, lang) {
-    if (!owner) return;
     const copy = {
-      it: ['Sincronizzazione nutrizione', 'In attesa', 'Sincronizzato', 'Errore. I dati locali sono conservati.', 'Versioni diverse. Entrambe sono conservate.', 'Sincronizza ora', 'Ultimo salvataggio', 'Servizio cloud non disponibile. Il diario resta sul dispositivo.'],
-      de: ['Ernährung synchronisieren', 'Ausstehend', 'Synchronisiert', 'Fehler. Lokale Daten bleiben erhalten.', 'Unterschiedliche Versionen. Beide bleiben erhalten.', 'Jetzt synchronisieren', 'Zuletzt gespeichert', 'Clouddienst nicht verfügbar. Das Tagebuch bleibt auf dem Gerät.'],
-      en: ['Nutrition sync', 'Pending', 'Synced', 'Error. Local data is preserved.', 'Different versions. Both copies are preserved.', 'Sync now', 'Last saved', 'Cloud service unavailable. The diary stays on this device.']
+      it: ['Sincronizzazione nutrizione', 'In attesa', 'Sincronizzato', 'Errore. I dati locali sono conservati.', 'Versioni diverse. Entrambe sono conservate.', 'Sincronizza ora', 'Ultimo salvataggio', 'Servizio cloud non disponibile. Il diario resta sul dispositivo.', 'Riprova', 'Accedi per sincronizzare. Il diario resta sul dispositivo.', 'Il cloud ha rifiutato i dati. Il diario locale è conservato: riprova o segnala il problema.'],
+      de: ['Ernährung synchronisieren', 'Ausstehend', 'Synchronisiert', 'Fehler. Lokale Daten bleiben erhalten.', 'Unterschiedliche Versionen. Beide bleiben erhalten.', 'Jetzt synchronisieren', 'Zuletzt gespeichert', 'Clouddienst nicht verfügbar. Das Tagebuch bleibt auf dem Gerät.', 'Erneut versuchen', 'Zum Synchronisieren anmelden. Das Tagebuch bleibt auf dem Gerät.', 'Die Cloud hat die Daten abgelehnt. Das lokale Tagebuch bleibt erhalten: erneut versuchen oder das Problem melden.'],
+      en: ['Nutrition sync', 'Pending', 'Synced', 'Error. Local data is preserved.', 'Different versions. Both copies are preserved.', 'Sync now', 'Last saved', 'Cloud service unavailable. The diary stays on this device.', 'Retry', 'Sign in to sync. The diary stays on this device.', 'The cloud rejected the data. The local diary is preserved: retry or report the problem.']
     }[lang] ?? [];
     const section = document.createElement('section');
     section.className = 'panel';
@@ -289,8 +294,12 @@
     renderSync = () => {
       const last = [...updated.values()].filter(Boolean).sort().at(-1);
       status.textContent = copy[syncState === 'error' && syncError === 'unavailable' ? 7 :
+        syncState === 'error' && syncError === 'sign-in' ? 9 :
+        syncState === 'error' && syncError === 'rejected' ? 10 :
         {pending: 1, saved: 2, error: 3, conflict: 4}[syncState]] +
+        (!owner && syncState !== 'error' ? ' · ' + copy[9] : '') +
         (last ? ' · ' + copy[6] + ' ' + new Date(last).toLocaleString(lang) : '');
+      button.textContent = syncState === 'error' ? copy[8] : copy[5];
       button.disabled = Boolean(working);
       choices.replaceChildren();
       for (const [dataset, conflict] of conflicts) {
@@ -321,12 +330,31 @@
   }
 
   async function identify() {
-    const response = await fetch(endpoint, {cache: 'no-store'});
+    let response;
+    try {
+      // A timeout matters: without it a hung request left sync on "Pending" forever.
+      response = await fetch(endpoint, {cache: 'no-store', signal: AbortSignal.timeout?.(12000)});
+    } catch { throw Error('unavailable'); }
     if (response.status === 401) return null;
-    if (!response.ok) throw Error('Unavailable profile');
-    const {userKey} = await response.json();
-    if (typeof userKey !== 'string' || !userKey || userKey.length > 250) throw Error('Invalid profile');
+    if (!response.ok) throw Error('unavailable');
+    let userKey;
+    try { ({userKey} = await response.json()); } catch { throw Error('unavailable'); }
+    if (typeof userKey !== 'string' || !userKey || userKey.length > 250) throw Error('unavailable');
     return userKey;
+  }
+
+  // Backend absent (e.g. GitHub Pages) or unreachable: stay in local guest
+  // mode, keep the diary usable and say so, instead of blocking the page.
+  async function retryIdentify() {
+    syncState = 'pending'; syncError = null; renderSync();
+    try {
+      const value = await identify();
+      if (value) { location.reload(); return; } // reload loads that user's scoped data cleanly
+      syncState = 'error'; syncError = 'sign-in';
+    } catch {
+      syncState = 'error'; syncError = 'unavailable';
+    }
+    renderSync();
   }
 
   const ready = identify().then(async value => {
@@ -339,12 +367,16 @@
     owner = value;
     available = true;
     if (owner) await syncNow();
+    else { syncState = 'error'; syncError = 'sign-in'; }
     initialSync = false;
     return true;
   }).catch(() => {
-    const main = document.querySelector('main');
-    if (main) main.textContent = 'Profilo non disponibile · Profile unavailable · Profil nicht verfügbar';
-    return false;
+    owner = null;
+    available = true;
+    syncState = 'error';
+    syncError = 'unavailable';
+    initialSync = false;
+    return true;
   });
 
   function verify() {
@@ -355,13 +387,19 @@
       available = false;
       if (main) { main.inert = true; main.style.visibility = 'hidden'; }
       try {
-        if (await identify() !== owner) { location.reload(); return; }
+        const current = await identify();
+        if (current !== owner) {
+          if (current) { location.reload(); return; }
+          if (owner) { location.reload(); return; }
+        }
         available = true;
         if (main) { main.inert = false; main.style.visibility = ''; }
-        void syncNow();
-      } catch {
+        if (owner) void syncNow();
+        else { syncState = 'error'; syncError = 'sign-in'; renderSync(); }
+      } catch (error) {
         available = true;
         syncState = 'error';
+        syncError = error.message || 'unavailable';
         if (main) { main.inert = false; main.style.visibility = ''; }
         renderSync();
       }
