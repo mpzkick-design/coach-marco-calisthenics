@@ -1,0 +1,77 @@
+name: Correggi immagini bande blu e pubblica su GitHub Pages
+
+on:
+  push:
+    paths:
+      - '.github/workflows/correggi-immagini.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: correggi-immagini
+  cancel-in-progress: false
+
+jobs:
+  correggi-e-pubblica:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scarica le 15 immagini ritagliate senza bande blu
+        run: |
+          set -e
+          curl -fL -o biomechanics/media/001-0-model-v1.webp "https://muse.ai/files/1426036990604179/30424226340529006/aa458m8md1pkf69u0ix5nc9d/001-0-model-v1.webp"
+          curl -fL -o biomechanics/media/001-1-model-v1.webp "https://muse.ai/files/1426036990604179/2777860419333855/beuls5hs0hunbwcwp54mx9xq/001-1-model-v1.webp"
+          curl -fL -o biomechanics/media/003-0-model-v1.webp "https://muse.ai/files/1426036990604179/1591583782780334/unel3n336e8wwifo21skm3de/003-0-model-v1.webp"
+          curl -fL -o biomechanics/media/003-1-model-v1.webp "https://muse.ai/files/1426036990604179/1202168642349899/0r3votpg20tz3dohx48w1b7q/003-1-model-v1.webp"
+          curl -fL -o biomechanics/media/004-0-model-v1.webp "https://muse.ai/files/1426036990604179/29992712293671664/93ywzjmvf27rc1hdnspxeqcn/004-0-model-v1.webp"
+          curl -fL -o biomechanics/media/004-1-model-v1.webp "https://muse.ai/files/1426036990604179/1515357130688589/3xt6t7i0ln0awnnopnna1wdi/004-1-model-v1.webp"
+          curl -fL -o biomechanics/media/005-0-model-v1.webp "https://muse.ai/files/1426036990604179/1091972470575019/o6d19dw1kep1zzfhhlsntbqy/005-0-model-v1.webp"
+          curl -fL -o biomechanics/media/006-0-model-v1.webp "https://muse.ai/files/1426036990604179/4638811479598277/z8mj3zkr824u8y7ftxtr00uo/006-0-model-v1.webp"
+          curl -fL -o biomechanics/media/006-1-model-v1.webp "https://muse.ai/files/1426036990604179/1120294011022997/9f3fu58xlyw9kb8yrl33fka5/006-1-model-v1.webp"
+          curl -fL -o biomechanics/media/010-0-model-v1.webp "https://muse.ai/files/1426036990604179/2328144657757370/pal7xhukrs2p2ba7gfd5zti4/010-0-model-v1.webp"
+          curl -fL -o biomechanics/media/013-0-model-v1.webp "https://muse.ai/files/1426036990604179/1711526793943182/9kmjpkm3kemj1xcfcw63ga7l/013-0-model-v1.webp"
+          curl -fL -o biomechanics/media/015-0-model-v1.webp "https://muse.ai/files/1426036990604179/1522313029775543/8f8njkvr8n19cich5srb62gb/015-0-model-v1.webp"
+          curl -fL -o biomechanics/media/016-1-model-v1.webp "https://muse.ai/files/1426036990604179/1440449081498938/tp40nftm2ey16f42bu49rpna/016-1-model-v1.webp"
+          curl -fL -o biomechanics/media/020-0-model-v1.webp "https://muse.ai/files/1426036990604179/1850478212666743/wpr325o9iimkarms2b2n9um8/020-0-model-v1.webp"
+          curl -fL -o biomechanics/media/020-1-model-v1.webp "https://muse.ai/files/1426036990604179/1511968904407068/9kj44i7z4jgzpx11mfvrmhbo/020-1-model-v1.webp"
+          ls -la biomechanics/media/001-0-model-v1.webp biomechanics/media/020-1-model-v1.webp
+
+      - name: Committa le immagini corrette
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add biomechanics/media/
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica da committare."
+          else
+            git commit -m "Ritaglia bande blu da 15 immagini biomeccanica (correzione 4)"
+            git push
+          fi
+
+      - name: Prepara il sito (solo client)
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='_site/' \
+            --exclude='server/' --exclude='drizzle/' --exclude='tests/' --exclude='docs/' \
+            --exclude='package.json' --exclude='README.md' --exclude='calisthenics-v129-parte-*.zip' ./ _site/
+          test -f _site/index.html
+          test -f _site/biomechanics/media/004-0-model-v1.webp
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
