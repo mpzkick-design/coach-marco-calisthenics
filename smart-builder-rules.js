@@ -222,6 +222,24 @@ const SmartRules=(()=>{
   });
  }
  function completed(p){return new Set(completedHistory(p,p.cycleStart||0).map(entry=>entry.position));}
+ function daysBetween(a,b){return Math.round((Date.parse(b+'T12:00:00Z')-Date.parse(a+'T12:00:00Z'))/86400000);}
+ // Display-only realignment: if the next uncompleted session is in the past,
+ // future days shift forward (alternate: next session today; manual weekdays:
+ // whole weeks, so chosen weekdays stay). Completed days never move and no
+ // stored data is rewritten.
+ function dateShift(p,today=localDate()){
+  if(!validDate(p.profile?.startDate)||!validDate(today))return 0;
+  const next=nextPosition(p);
+  if(next>=p.profile.weeks*7)return 0;
+  const overdue=daysBetween(dateAt(p.profile.startDate,next),today);
+  if(overdue<=0)return 0;
+  return p.profile.schedule==='manual'?Math.ceil(overdue/7)*7:overdue;
+ }
+ function effectiveDate(p,offset,today=localDate()){
+  const base=dateAt(p.profile.startDate,offset);
+  if(completed(p).has(offset)||offset<nextPosition(p))return base;
+  return dateAt(base,dateShift(p,today));
+ }
  function nextPosition(p){const done=completed(p);if(p.schemaVersion===2)return (p.trainingDays||scheduledDays(p.profile)).find(i=>!done.has(i))??p.profile.weeks*7;let i=0;while(done.has(i))i++;return i;}
  function sessionIndex(p,pos){
   if(isAdvancedFull(p.profile)&&p.profile.days===4&&p.sessions.length===4){
@@ -249,6 +267,6 @@ const SmartRules=(()=>{
  function elapsed(run,now=Date.now()){return Math.max(0,(run?.elapsedMs||0)+(run?.status==='running'?Math.max(0,now-run.anchor):0));}
  function transition(run,action,now=Date.now()){const next={...run,elapsedMs:elapsed(run,now)};if(action==='start'||action==='resume'){next.status='running';next.anchor=now;next.startedAt??=now;}else {next.status=action==='pause'?'paused':'finished';next.anchor=null;}return next;}
  function sameProfile(a,b){return ['age','height','weight','level','goal','days','minutes','weeks','style','mode','schedule','startDate'].every(k=>a[k]===b[k])&&['gear','priority','avoid','weekdays'].every(k=>JSON.stringify([...(a[k]||[])].sort())===JSON.stringify([...(b[k]||[])].sort()));}
- return {meta,groupOf,groups,isAdvancedFull,generate,makeItem,eligible,alternatives,suggest,localDate,dateAt,validDate,startDate,weekday,scheduledDays,normalize,performed,completedHistory,completed,nextPosition,sessionIndex,daySession,elapsed,transition,sameProfile,calendar:()=>({length:14,days:[0,2,4,6,8,10,12]}),scheduledDay:(count,position)=>position*2};
+ return {meta,groupOf,groups,isAdvancedFull,generate,makeItem,eligible,alternatives,suggest,localDate,dateAt,validDate,startDate,weekday,scheduledDays,normalize,performed,completedHistory,completed,nextPosition,dateShift,effectiveDate,sessionIndex,daySession,elapsed,transition,sameProfile,calendar:()=>({length:14,days:[0,2,4,6,8,10,12]}),scheduledDay:(count,position)=>position*2};
 })();
 if(typeof module!=='undefined')module.exports=SmartRules;
