@@ -1,0 +1,66 @@
+name: Alleggerisci hero e stemma e pubblica su GitHub Pages
+
+on:
+  push:
+    paths:
+      - '.github/workflows/alleggerisci-hero.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: alleggerisci-hero
+  cancel-in-progress: false
+
+jobs:
+  alleggerisci-e-pubblica:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scarica hero e stemma ottimizzati
+        run: |
+          set -e
+          curl -fL -o bronzi-home-hero.webp "https://muse.ai/files/1426036990604179/1495697342158032/rj4om16fpipnvbdk1gfo9icm/bronzi-home-hero.webp"
+          curl -fL -o coach-marco-crest.webp "https://muse.ai/files/1426036990604179/1244679194549896/bqirems53je91x8qqpzxjg4l/coach-marco-crest.webp"
+          ls -la bronzi-home-hero.webp coach-marco-crest.webp
+
+      - name: Committa le immagini leggere e rimuovi i PNG pesanti non piu usati
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bronzi-home-hero.webp coach-marco-crest.webp
+          git rm -f --ignore-unmatch bronzi-home-hero-v113.png coach-marco-crest-v113.png
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica da committare."
+          else
+            git commit -m "Hero e stemma leggeri in WebP, rimossi PNG v113 (correzione 5)"
+            git push
+          fi
+
+      - name: Prepara il sito (solo client)
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='_site/' \
+            --exclude='server/' --exclude='drizzle/' --exclude='tests/' --exclude='docs/' \
+            --exclude='package.json' --exclude='README.md' --exclude='calisthenics-v129-parte-*.zip' ./ _site/
+          test -f _site/index.html
+          test -f _site/bronzi-home-hero.webp
+          test -f _site/coach-marco-crest.webp
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
