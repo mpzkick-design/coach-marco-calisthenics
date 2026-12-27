@@ -12,20 +12,28 @@ const CoachArena = (() => {
     en:{daily:'Daily challenge',monthly:'Monthly challenge',sessions:'Completed workouts',level:'Arena level',next:'XP to the next level',category:'Division',workout:'First workout',platinum:'Platinum',pushups:'1,000 push-ups',pullups:'500 pull-ups',regular30:'30 active days',duelWin:'First win',rest:'Recovery award',restHint:'Train on 3 or 4 days per week for 4 consecutive weeks',completed:'Completed challenges'}
   };
   const stamp=date=>typeof date==='string'&&Number.isFinite(Date.parse(date))?new Date(date).toISOString().slice(0,10):null;
-  function localStats(history){
+  function localStats(history,programs=[],rules=null){
     const today=new Date().toISOString().slice(0,10);
     const dates=new Set(history.filter(row=>row?.sets>0&&!row.practice).map(row=>stamp(row.date)).filter(date=>date&&date<=today));
+    // Unified completed sessions: legacy history + Smart Builder programs, deduplicated.
+    let sessions=dates.size;
+    if(rules&&typeof IntelligentProgress!=='undefined'){
+      const collected=IntelligentProgress.collect(history??[],programs??[],rules);
+      for(const session of collected){const date=stamp(session.date);if(date&&date<=today)dates.add(date);}
+      const programFloor=(programs??[]).reduce((sum,program)=>sum+rules.completedHistory(program).length,0);
+      sessions=IntelligentProgress.completedCount(history??[],programs??[],rules,[dates.size,programFloor]);
+    }
     const week=new Date(today+'T12:00:00Z');week.setUTCDate(week.getUTCDate()-(week.getUTCDay()+6)%7);
     const start=week.toISOString().slice(0,10);
-    return {totalDays:dates.size,totalSessions:dates.size,points:dates.size*10,dailyScore:Number(dates.has(today)),monthScore:Math.min(12,[...dates].filter(date=>date.slice(0,7)===today.slice(0,7)).length),weekScore:Math.min(4,[...dates].filter(date=>date>=start).length),
-      medals:[1,10,50,100,500].filter(count=>dates.size>=count).map(count=>'sessions'+count)};
+    return {totalDays:dates.size,totalSessions:sessions,points:dates.size*10,dailyScore:Number(dates.has(today)),monthScore:Math.min(12,[...dates].filter(date=>date.slice(0,7)===today.slice(0,7)).length),weekScore:Math.min(4,[...dates].filter(date=>date>=start).length),
+      medals:[1,10,50,100,500].filter(count=>sessions>=count).map(count=>'sessions'+count)};
   }
   const make=(tag,text='',className='')=>Object.assign(document.createElement(tag),{textContent:text,className});
   const button=(text,action)=>Object.assign(make('button',text),{type:'button',onclick:action});
-  function mount(target,lang,history=[],{profileOnly=false,onOpen}={}){
+  function mount(target,lang,history=[],{profileOnly=false,onOpen,programs=[],rules=null}={}){
     if(!target)return;
     const t={...(copy[lang]??copy.en),...(progressCopy[lang]??progressCopy.en)};
-    const local=localStats(history);
+    const local=localStats(history,programs,rules);
     const number=new Intl.NumberFormat(lang);
     let state=null,busy=false;
     const card=make('section','','panel arena-panel');
@@ -40,7 +48,11 @@ const CoachArena = (() => {
     function render(){
       if(!target.isConnected)return;
       body.replaceChildren();
-      const stats=state?.stats??local;
+      const stats=state?.stats?{...state.stats,
+        totalDays:Math.max(state.stats.totalDays??0,local.totalDays),
+        totalSessions:Math.max(state.stats.totalSessions??state.stats.totalDays??0,local.totalSessions),
+        points:Math.max(state.stats.points??0,local.points),
+        medals:[...new Set([...(state.stats.medals??[]),...(local.medals??[])])]}:local;
       const grid=make('div','','arena-stats');
       const level=Math.floor(stats.points/100)+1;
       grid.append(metric(t.days,stats.totalDays),metric(t.points,stats.points),metric(t.sessions,stats.totalSessions??stats.totalDays),metric(t.level,level));
