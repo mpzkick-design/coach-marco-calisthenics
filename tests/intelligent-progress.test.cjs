@@ -1,6 +1,7 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {analyze} = require('../intelligent-progress.js');
+const IntelligentProgress = require('../intelligent-progress.js');
+const {analyze} = IntelligentProgress;
 const rules = require('../smart-builder-rules.js');
 const today = '2026-11-29';
 const base = (date, measurements = []) => ({date, measurements, sets: 1});
@@ -57,4 +58,17 @@ test('missing measurements stay unknown and incompatible set counts yield no com
   const unknown = result.exercises.find(item => item.id === 'missing-load');
   assert.deepEqual([...unknown.records.keys()], ['reps:unknown']);
   assert.equal(result.scheduled, null);
+});
+
+test('completedCount unifies legacy and builder sessions, deduplicates and never drops below floors', () => {
+  const set = {id:'pull-up', hold:false, sets:[{reps:5, kg:10}]};
+  const program = {id:'p', profile:{startDate:'2026-11-23', weeks:3}, trainingDays:[0,2],
+    history:[entry('a', 0, '2026-11-23', [set]), entry('a', 0, '2026-11-23', [set]),
+      entry('b', 2, '2026-11-25', [set])]};
+  const legacy = [base('2026-11-24')];
+  // 1 legacy + 2 builder (duplicate removed) = 3
+  assert.equal(IntelligentProgress.completedCount(legacy, [program], rules), 3);
+  // floors: a total already shown elsewhere (e.g. Arena server 5) is never lowered
+  assert.equal(IntelligentProgress.completedCount(legacy, [program], rules, [5]), 5);
+  assert.equal(IntelligentProgress.completedCount([], [], rules), 0);
 });
