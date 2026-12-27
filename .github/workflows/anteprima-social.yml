@@ -1,0 +1,65 @@
+name: Icona maskable e anteprima social, pubblica su GitHub Pages
+
+on:
+  push:
+    paths:
+      - '.github/workflows/anteprima-social.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: anteprima-social
+  cancel-in-progress: false
+
+jobs:
+  icona-e-pubblica:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scarica icona maskable
+        run: |
+          set -e
+          mkdir -p icons
+          curl -fL -o icons/icon-maskable-512.png "https://muse.ai/files/1426036990604179/1924249991931153/y41qrob62uhesywe1z3q9z89/icon-maskable-512.png"
+          ls -la icons/icon-maskable-512.png
+
+      - name: Committa icona maskable
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icons/icon-maskable-512.png
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica da committare."
+          else
+            git commit -m "Icona maskable 512 (correzione 6)"
+            git push
+          fi
+
+      - name: Prepara il sito (solo client)
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='_site/' \
+            --exclude='server/' --exclude='drizzle/' --exclude='tests/' --exclude='docs/' \
+            --exclude='package.json' --exclude='README.md' --exclude='calisthenics-v129-parte-*.zip' ./ _site/
+          test -f _site/index.html
+          test -f _site/icons/icon-maskable-512.png
+          test -f _site/robots.txt
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
