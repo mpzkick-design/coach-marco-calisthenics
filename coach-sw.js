@@ -1,7 +1,7 @@
-const CACHE = 'coach-marco-workout-v42';
+const CACHE = 'coach-marco-workout-v43';
 const SHELL = [
  './index.html', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
- './bronzi-home-hero.webp', './coach-marco-crest.webp', './coach-marco-bronzi-home.js?v=117', './coach-marco-bronzi-home.css?v=108',
+ './bronzi-home-hero.webp', './coach-marco-crest.webp', './coach-marco-bronzi-home.js?v=118', './coach-marco-bronzi-home.css?v=108',
  './install.js?v=108', './offline.js', './home-premium.css?v=117', './coach-mobile.css?v=3', './workout-log.js?v=4', './muscles.js', './movement-media.js',
  './smart-builder-exercises.js?v=4', './smart-builder-rules.js?v=126', './intelligent-progress.js?v=125', './arena.js?v=127', './arena.css?v=126', './smart-builder.js?v=127', './smart-builder.css?v=124',
  './demo-player.js?v=2', './demo-player.css', './exercises.js', './training-atlas.js?v=2', './training-atlas.css?v=1',
