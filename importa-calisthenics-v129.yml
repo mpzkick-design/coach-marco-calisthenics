@@ -1,0 +1,71 @@
+name: Importa Coach Calisthenics v129 e pubblica su GitHub Pages
+
+on:
+  push:
+    paths:
+      - '.github/workflows/importa-calisthenics-v129.yml'
+      - 'calisthenics-v129-parte-1.zip'
+      - 'calisthenics-v129-parte-2a.zip'
+      - 'calisthenics-v129-parte-2b.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: importa-calisthenics-v129
+  cancel-in-progress: false
+
+jobs:
+  importa-e-pubblica:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Estrai i pacchetti (se presenti)
+        run: |
+          set -e
+          [ -f calisthenics-v129-parte-2.zip ] || [ -f calisthenics-v129-parte-2a.zip ] || curl -fL -o calisthenics-v129-parte-2a.zip "https://muse.ai/files/1426036990604179/2282528879343734/hs4oftph97yvv7ksu2pf44z8/calisthenics-v129-parte-2a.zip"
+          [ -f calisthenics-v129-parte-2.zip ] || [ -f calisthenics-v129-parte-2b.zip ] || curl -fL -o calisthenics-v129-parte-2b.zip "https://muse.ai/files/1426036990604179/1742653494069607/37is1gz944tvs23o6cu6wfbx/calisthenics-v129-parte-2b.zip"
+          for z in calisthenics-v129-parte-1.zip calisthenics-v129-parte-2.zip calisthenics-v129-parte-2a.zip calisthenics-v129-parte-2b.zip; do
+            if [ -f "$z" ]; then unzip -o -q "$z"; rm "$z"; fi
+          done
+          test -f index.html
+          test -f biomechanics/media/001-0-model-v1.webp
+          echo "File totali: $(find . -type f -not -path './.git/*' | wc -l)"
+
+      - name: Committa la copia nel repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica da committare."
+          else
+            git commit -m "Importa Coach Marco Calisthenics v129 (export ufficiale, versione snella)"
+            git push
+          fi
+
+      - name: Prepara il sito (solo client)
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='_site/' \
+            --exclude='server/' --exclude='drizzle/' --exclude='tests/' --exclude='docs/' \
+            --exclude='package.json' --exclude='README.md' ./ _site/
+          test -f _site/index.html
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
