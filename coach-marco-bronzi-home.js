@@ -41,7 +41,7 @@
       <section class="coach-bronzi-hero" aria-labelledby="homeTitle">
         <div class="coach-bronzi-artwork">
           <img class="home-warriors" width="698" height="493" fetchpriority="high" alt="${t.artwork}">
-          <img class="home-crest" src="./coach-marco-crest-v113.png" width="400" height="420" alt="Pugno ut Vincere">
+          <img class="home-crest" src="./coach-marco-crest.webp" width="264" height="258" alt="Pugno ut Vincere">
         </div>
         <div class="home-brand">
           <h1 id="homeTitle">Coach Marco</h1>
