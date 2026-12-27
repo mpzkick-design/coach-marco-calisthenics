@@ -1,0 +1,42 @@
+/* Keep the entry button below the phone safe area and clear of the artwork. */
+.smart-home-entry{position:relative;padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left));background:#100e0b}
+.smart-home{display:block;width:100%;min-height:56px;margin:0;white-space:normal;line-height:1.4;touch-action:manipulation;text-transform:uppercase;letter-spacing:.04em}
+/* The bronze home resets body padding; reserve space for the fixed recovery bar. */
+body:has(.coach-bronzi-root):has(#recoveryBar:not([hidden])){padding-top:calc(56px + env(safe-area-inset-top))}
+body:has(#recoveryBar:not([hidden])) .smart-home-entry{padding-top:14px}
+.smart-panel{margin-block:16px;min-width:0}
+.smart-grid,.smart-week{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:10px}
+.smart-options,.smart-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-block:10px}
+.smart-panel label{display:block;min-width:0}
+.smart-panel input:not([type=checkbox]),.smart-panel select{width:100%;min-height:44px;font-size:16px}
+.smart-options label,.smart-buttons button{min-height:44px}
+.smart-panel fieldset{margin-block:12px;border:1px solid #765c3c;border-radius:12px}
+.smart-week div,.smart-set{border:1px solid #59442f;border-radius:10px;padding:8px}
+.smart-week small{display:block}
+.smart-exercise{margin-block:20px;padding-block:12px;border-bottom:1px solid #765c3c}
+.smart-set{margin-block:8px}
+#smartStatus{color:#eac07e}
+
+.smart-week button{min-height:90px;text-align:left;border:1px solid #b68b40;border-radius:10px;padding:10px;white-space:normal;overflow-wrap:anywhere;background:#211b11;color:#f5ead0;font:inherit}
+.smart-week button[aria-pressed=true]{outline:2px solid #edc56f;background:#3c2c13}
+.smart-week button:focus-visible{outline:3px solid #fff}
+.smart-week strong{display:block}
+.smart-panel input,.smart-panel select,.smart-replace select{max-width:100%;min-width:0;min-height:44px;font-size:16px;color:inherit;background:#201b15;border:1px solid #806037;border-radius:8px;padding:10px}
+.smart-panel input[type=checkbox]{min-height:24px;width:24px;vertical-align:middle}
+.smart-panel button,.smart-programs button,.smart-buttons button,.smart-replace button{min-height:48px;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation;padding:12px;color:#f6e1bc;background:#30271b;border:1px solid #806037;border-radius:10px;font:inherit}
+.smart-programs{display:grid;gap:8px}.smart-programs button[aria-pressed=true]{border:2px solid #f1c76e}
+.smart-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}.smart-week{grid-template-columns:repeat(2,minmax(0,1fr))}
+.smart-week .smart-rest-day{background:#151515;border-color:#555}.smart-replace{padding:12px;border:1px solid #b98f4e;border-radius:10px;margin:12px 0}.smart-replace label{margin-bottom:12px}.smart-replace select{width:100%}
+.smart-run{border-bottom:1px solid #806037;padding-bottom:12px}.smart-rest-clock{display:flex;align-items:center;gap:12px}.smart-set strong{display:block;margin-bottom:8px}
+#smartBuilder{min-width:0;overflow-wrap:anywhere}#smartWorkout,#smartProfile{scroll-margin-top:calc(70px + env(safe-area-inset-top))}#smartBuilder h1{font-size:clamp(26px,6vw,40px)}
+@media(min-width:760px){.smart-week{grid-template-columns:repeat(7,minmax(0,1fr))}}
+
+.intelligent-progress { overflow-wrap: anywhere; }
+.intelligent-progress-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; margin-block:.75rem; }
+.intelligent-progress-stats dd { margin:0; color:#eac27b; font-weight:700; }
+.intelligent-progress details { padding-block:.4rem; }
+.intelligent-progress summary { cursor:pointer; min-height:32px; align-content:center; }
+.intelligent-progress ul { padding-inline-start:1.2rem; }
+.intelligent-progress .intelligent-progress-chart { list-style:none; padding:0; }
+.intelligent-progress-chart li { display:grid; grid-template-columns:5rem minmax(0,1fr) auto; align-items:center; gap:.5rem; }
+.intelligent-progress-chart progress { width:100%; accent-color:#c69a56; }

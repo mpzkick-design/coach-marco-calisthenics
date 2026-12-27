@@ -1,0 +1,7 @@
+.demo-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px;background:#111c2b;color:#f5f5f5;text-align:left;font:14px system-ui;position:relative;z-index:1}.demo-tools[hidden]{display:none!important}.demo-tools button,.demo-tools select{font:inherit;color:#f5f5f5;background:#223248;border:1px solid #7f8a9c;border-radius:8px;min-height:44px;padding:8px 12px;cursor:pointer}.demo-tools button:disabled,.demo-tools select:disabled{opacity:.5;cursor:default}.demo-tools :focus-visible{outline:3px solid #e9c46a;outline-offset:2px}.demo-tools small,.demo-tools p{flex-basis:100%;line-height:1.5;margin:0}.demo-tools small{color:#ccd5e0}.demo-tools p{color:#ffd39c}
+.demo-tools:not([open]) .demo-tool-row { display: none; }
+.demo-tools { display: block; font-size: .875rem; background: #18181d; color: #f5eee3; }
+.demo-tools summary { cursor: pointer; min-height: 44px; align-content: center; }
+.demo-tool-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.demo-tools button,.demo-tools select { background: #28241d; border-color: #a8844f; }
+video[role=button] { cursor: pointer; }

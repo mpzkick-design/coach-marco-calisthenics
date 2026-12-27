@@ -1,0 +1,30 @@
+Coach Marco - anatomical model assets
+
+Source: https://github.com/SeemaBansal1/3d-human-body-anatomy/tree/main/web/public/models
+Files: muscles.glb, skeleton.glb (renamed bones.glb). Retrieved 2026-10-26.
+These files are redistributed unchanged. The upstream exporter simplified
+Z-Anatomy meshes and compressed them as glTF/Draco for the web.
+
+Z-Anatomy: Gauthier Kervyn and contributors.
+https://www.z-anatomy.com/
+https://github.com/Z-Anatomy/Models-of-human-anatomy
+Creative Commons Attribution-ShareAlike 4.0 International:
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Derived from BodyParts3D, copyright The Database Center for Life Science,
+under Creative Commons Attribution-ShareAlike 2.1 Japan:
+https://creativecommons.org/licenses/by-sa/2.1/jp/
+
+These model assets and any geometric derivatives remain under the above
+share-alike licenses. Original asset downloads are available beside these
+credits. Coach Marco uses its own viewer code and material colors.
+Only muscle and bone layers are included; no organs layer is redistributed.
+
+Three.js r180: MIT; see ../vendor/LICENSE-three.txt
+Draco: Apache 2.0; see ../vendor/draco/LICENSE.txt
+
+Coach Marco modifications: muscles-lite.glb and bones-lite.glb are simplified
+with VTK quadric decimation (7% triangle target; minimum 25 triangles per mesh),
+normal recomputation, retaining source object names. These derivative models
+are distributed under CC BY-SA 4.0. anatomy-front.webp and anatomy-back.webp
+are rendered previews of the original models, also CC BY-SA 4.0.

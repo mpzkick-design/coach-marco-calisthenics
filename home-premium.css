@@ -1,0 +1,220 @@
+.coach-bronzi-root {
+  --home-black: #080808;
+  --home-surface: #161616;
+  --home-gold: #d4af37;
+  --home-bronze: #a87942;
+  --home-ink: #f5f1e8;
+  --home-muted: #c9c0b1;
+  --home-card-border: #604a31;
+  --home-card-radius: 12px;
+  --home-card-shadow: 0 2px 8px #0003;
+  width: 100%;
+  max-width: 560px;
+  color: var(--home-ink);
+  background: var(--home-black);
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+
+body:has(.coach-bronzi-root) {
+  --home-nav-button-height: 54px;
+  --home-nav-padding: 4px;
+  background: #080808;
+}
+#app:has(.coach-bronzi-root) {
+  max-width: 560px;
+  padding-bottom: calc(var(--home-nav-button-height) + 2 * var(--home-nav-padding) + 7px + env(safe-area-inset-bottom)) !important;
+}
+body:has(.coach-bronzi-root):has(#recoveryBar:not([hidden])) {
+  padding-top: calc(56px + env(safe-area-inset-top));
+}
+
+.coach-bronzi-hero {
+  padding-top: max(12px, env(safe-area-inset-top));
+  background: radial-gradient(ellipse at 50% 15%, #2a1c12, #080808 72%);
+  text-align: center;
+}
+body:has(#recoveryBar:not([hidden])) .coach-bronzi-hero { padding-top: 12px; }
+
+.coach-bronzi-artwork {
+  width: calc(100% - 24px);
+  margin-inline: auto;
+  position: relative;
+  aspect-ratio: 698 / 315;
+  overflow: hidden;
+  border-radius: 18px 18px 3px 3px;
+  mask-image: linear-gradient(black 80%, transparent 100%);
+}
+.coach-bronzi-artwork .home-warriors {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin-inline: auto;
+  object-fit: contain;
+  object-position: center top;
+  mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent),
+    linear-gradient(#000 94%, transparent);
+  mask-composite: intersect;
+}
+
+@media (max-width: 560px) and (orientation: portrait) {
+  .coach-bronzi-artwork { min-height: clamp(0px, 29dvh, 245px); }
+}
+
+.home-brand { padding: 8px 12px 18px; }
+.coach-bronzi-artwork .home-crest {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  width: clamp(56px, 17vw, 88px);
+  height: auto;
+  filter: drop-shadow(0 2px 5px #000b);
+}
+.home-brand h1 {
+  margin: 0;
+  color: var(--home-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(31px, 9vw, 56px);
+  font-weight: 500;
+  letter-spacing: .08em;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+.home-brand p {
+  margin: 8px 0 0;
+  color: #ddbf8a;
+  font-size: clamp(10px, 2.7vw, 12px);
+  font-weight: 650;
+  letter-spacing: .14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.home-content { width: 90%; margin-inline: auto; display: grid; gap: 12px; }
+.coach-bronzi-root button { touch-action: manipulation; white-space: normal; }
+.coach-bronzi-root button:focus-visible { outline: 2px solid var(--home-gold); outline-offset: 3px; }
+.coach-bronzi-root svg {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.coach-bronzi-root .smart-home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  padding: 11px 12px;
+  border: 1px solid #e6c483;
+  border-radius: var(--home-card-radius);
+  background: linear-gradient(112deg, #bb8c43, #edd09a 53%, #c79a4e) !important;
+  color: #16110a !important;
+  box-shadow: 0 5px 18px #d4af3720;
+  font-size: clamp(13px, 3.45vw, 16px);
+  font-weight: 800;
+  letter-spacing: .035em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.coach-bronzi-root .smart-home:active { filter: brightness(.87); }
+
+.home-workout {
+  padding: 15px;
+  min-width: 0;
+  border: 1px solid var(--home-card-border);
+  box-shadow: var(--home-card-shadow);
+  border-radius: var(--home-card-radius);
+  background: linear-gradient(145deg, #1d1812, var(--home-surface) 68%);
+}
+.home-workout h2 { margin: 0; color: var(--home-ink); font-size: 17px; line-height: 1.3; }
+.home-workout p {
+  margin: 5px 0 0;
+  color: var(--home-muted);
+  line-height: 1.45;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.home-workout .home-program-name { color: var(--home-ink); font-weight: 650; }
+.home-actions { display: grid; gap: 8px; }
+.coach-bronzi-root .home-resume[hidden] { display: none; }
+.coach-bronzi-root .home-resume {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  margin: 10px 0 0;
+  padding: 8px 11px;
+  border: 1px solid #8e6a40;
+  border-radius: 9px;
+  color: #f3d89e;
+  background: #201a12;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: start;
+}
+
+.coach-bronzi-root .home-create {
+  justify-content: center;
+  margin: 0;
+  text-align: center;
+}
+
+.home-shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.coach-bronzi-root .home-shortcuts button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 68px;
+  min-width: 0;
+  padding: 7px 3px;
+  border: 1px solid var(--home-card-border);
+  box-shadow: var(--home-card-shadow);
+  border-radius: var(--home-card-radius);
+  background: var(--home-surface);
+  color: var(--home-ink);
+  font-size: clamp(11px, 3vw, 14px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.home-shortcuts svg { color: #c29059; }
+@media (hover: hover) {
+  .coach-bronzi-root .home-shortcuts button:hover,
+  .coach-bronzi-root .home-resume:hover { border-color: var(--home-bronze); background: #2a2115; }
+}
+
+body:has(.coach-bronzi-root) > #bottomNav {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: var(--home-nav-padding) env(safe-area-inset-right)
+    calc(var(--home-nav-padding) + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  background: #161616;
+}
+body:has(.coach-bronzi-root) #bottomNav button {
+  min-width: 0;
+  min-height: var(--home-nav-button-height);
+  border-radius: 8px;
+  font-size: clamp(11px, 2.85vw, 13px);
+}
+body:has(.coach-bronzi-root) #bottomNav button.active { box-shadow: inset 0 2px #d4af37; }
+
+.stretching-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 12px; }
+.stretching-list h2 { margin: 0; font-size: 1rem; }
+.stretching-list p { margin: 8px 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .coach-bronzi-root * { animation: none !important; transition: none !important; }
+}

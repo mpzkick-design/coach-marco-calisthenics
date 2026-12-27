@@ -1,0 +1,3836 @@
+{
+  "status": "provisional_review_required",
+  "annotations": {
+    "001": {
+      "a": [
+        {"color":"red","name":"Pettorale maggiore","x":0.42,"y":0.35,"source":"illustration_provisional"},
+        {"color":"green","name":"Deltoide anteriore","x":0.37,"y":0.327,"source":"illustration_provisional"}
+      ],
+      "b": [
+        {"color":"red","name":"Pettorale maggiore","x":0.43,"y":0.345,"source":"illustration_provisional"},
+        {"color":"green","name":"Deltoide anteriore","x":0.39,"y":0.319,"source":"illustration_provisional"}
+      ]
+    },
+    "002": {
+      "a": [
+        {"color":"red","name":"Gran dorsale","x":0.385,"y":0.487,"source":"illustration_provisional"},
+        {"color":"green","name":"Bicipite brachiale","x":0.281,"y":0.367,"source":"illustration_provisional"}
+      ],
+      "b": [
+        {"color":"red","name":"Gran dorsale","x":0.389,"y":0.462,"source":"illustration_provisional"},
+        {"color":"green","name":"Bicipite brachiale","x":0.3,"y":0.361,"source":"illustration_provisional"}
+      ]
+    },
+    "003": {
+      "a": [
+        {"color":"red","name":"Quadricipiti","x":0.51,"y":0.492,"source":"illustration_provisional"},
+        {"color":"green","name":"Gluteo","x":0.457,"y":0.573,"source":"illustration_provisional"}
+      ],
+      "b": [
+        {"color":"red","name":"Quadricipiti","x":0.506,"y":0.472,"source":"illustration_provisional"},
+        {"color":"green","name":"Gluteo","x":0.463,"y":0.568,"source":"illustration_provisional"}
+      ]
+    },
+    "004": {
+      "a": [
+        {"color":"red","name":"Pettorale maggiore","x":0.791,"y":0.528,"source":"illustration_provisional"},
+        {"color":"green","name":"Core","x":0.525,"y":0.55,"source":"illustration_provisional"}
+      ],
+      "b": [
+        {"color":"red","name":"Pettorale maggiore","x":0.804,"y":0.499,"source":"illustration_provisional"},
+        {"color":"green","name":"Core","x":0.544,"y":0.532,"source":"illustration_provisional"}
+      ]
+    },
+    "005": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.53,
+          "y": 0.439,
+          "source": "illustration_provisional"
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.49,
+          "y": 0.485,
+          "source": "illustration_provisional"
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.512,
+          "y": 0.452,
+          "source": "illustration_provisional"
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.504,
+          "y": 0.493,
+          "source": "illustration_provisional"
+        }
+      ]
+    },
+    "006": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Ischiocrurali",
+          "x": 0.323,
+          "y": 0.447,
+          "source": "illustration_provisional"
+        },
+        {
+          "color": "green",
+          "name": "Quadricipiti",
+          "x": 0.314,
+          "y": 0.478,
+          "source": "illustration_provisional"
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Ischiocrurali",
+          "x": 0.342,
+          "y": 0.435,
+          "source": "illustration_provisional"
+        },
+        {
+          "color": "green",
+          "name": "Quadricipiti",
+          "x": 0.352,
+          "y": 0.468,
+          "source": "illustration_provisional"
+        }
+      ]
+    },
+    "007": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Deltoide anteriore",
+          "x": 0.37,
+          "y": 0.236,
+          "source": "illustration_provisional"
+        },
+        {
+          "color": "red",
+          "name": "Tricipite brachiale",
+          "x": 0.306,
+          "y": 0.304,
+          "source": "illustration_provisional"
+        },
+        {
+          "color": "green",
+          "name": "Dentato anteriore",
+          "x": 0.6,
+          "y": 0.308,
+          "source": "illustration_provisional"
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Deltoide anteriore",
+          "x": 0.36,
+          "y": 0.3,
+          "source": "illustration_provisional"
+        },
+        {
+          "color": "red",
+          "name": "Tricipite brachiale",
+          "x": 0.313,
+          "y": 0.22,
+          "source": "illustration_provisional"
+        },
+        {
+          "color": "green",
+          "name": "Dentato anteriore",
+          "x": 0.61,
+          "y": 0.405,
+          "source": "illustration_provisional"
+        }
+      ]
+    },
+    "008": {
+      "a": [
+        {"color":"red","name":"Tricipite brachiale","x":0.386,"y":0.328,"source":"illustration_provisional"},
+        {"color":"green","name":"Brachioradiale","x":0.48,"y":0.377,"source":"illustration_provisional"}
+      ],
+      "b": [
+        {"color":"red","name":"Tricipite brachiale","x":0.384,"y":0.328,"source":"illustration_provisional"},
+        {"color":"green","name":"Brachioradiale","x":0.48,"y":0.391,"source":"illustration_provisional"}
+      ]
+    },
+    "009": {
+      "a": [
+        {"color":"red","name":"Bicipite brachiale","x":0.35,"y":0.307,"source":"illustration_provisional"},
+        {"color":"green","name":"Brachioradiale","x":0.41,"y":0.37,"source":"illustration_provisional"}
+      ],
+      "b": [
+        {"color":"red","name":"Bicipite brachiale","x":0.359,"y":0.307,"source":"illustration_provisional"},
+        {"color":"green","name":"Brachioradiale","x":0.4,"y":0.365,"source":"illustration_provisional"}
+      ]
+    },
+    "010": {
+      "a": [
+        {"color":"red","name":"Pettorale maggiore","x":0.464,"y":0.345,"source":"illustration_provisional"},
+        {"color":"green","name":"Deltoide anteriore","x":0.65,"y":0.319,"source":"illustration_provisional"}
+      ],
+      "b": [
+        {"color":"red","name":"Pettorale maggiore","x":0.474,"y":0.349,"source":"illustration_provisional"},
+        {"color":"green","name":"Deltoide anteriore","x":0.36,"y":0.321,"source":"illustration_provisional"}
+      ]
+    },
+    "011": {
+      "a": [],
+      "b": []
+    },
+    "012": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Adduttori",
+          "x": 0.527,
+          "y": 0.4324,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 848
+        },
+        {
+          "color": "green",
+          "name": "Gluteo Medio",
+          "x": 0.3438,
+          "y": 0.3961,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 647
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Gluteo Medio",
+          "x": 0.5839,
+          "y": 0.3928,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 440
+        },
+        {
+          "color": "green",
+          "name": "Adduttori",
+          "x": 0.5778,
+          "y": 0.4482,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 823
+        }
+      ]
+    },
+    "013": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Tibiale Anteriore",
+          "x": 0.5324,
+          "y": 0.2677,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 877
+        },
+        {
+          "color": "green",
+          "name": "Polpacci",
+          "x": 0.4963,
+          "y": 0.5257,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 705
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Polpacci",
+          "x": 0.5339,
+          "y": 0.2665,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 861
+        },
+        {
+          "color": "green",
+          "name": "Tibiale Anteriore",
+          "x": 0.5244,
+          "y": 0.5195,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 383
+        }
+      ]
+    },
+    "014": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Gran dorsale",
+          "x": 0.262,
+          "y": 0.368,
+          "source": "illustration_provisional"
+        },
+        {
+          "color": "green",
+          "name": "Erettori spinali",
+          "x": 0.253,
+          "y": 0.468,
+          "source": "illustration_provisional"
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Gran dorsale",
+          "x": 0.772,
+          "y": 0.37,
+          "source": "illustration_provisional"
+        },
+        {
+          "color": "green",
+          "name": "Erettori spinali",
+          "x": 0.806,
+          "y": 0.492,
+          "source": "illustration_provisional"
+        }
+      ]
+    },
+    "015": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Tricipiti",
+          "x": 0.5345,
+          "y": 0.2772,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1212
+        },
+        {
+          "color": "green",
+          "name": "Bicipiti / Brachiale",
+          "x": 0.4462,
+          "y": 0.2565,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 559
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Bicipiti / Brachiale",
+          "x": 0.552,
+          "y": 0.2844,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1151
+        }
+      ]
+    },
+    "016": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Dorsali",
+          "x": 0.5355,
+          "y": 0.2784,
+          "source": "automatic_provisional",
+          "ocr_score": 0.92,
+          "pixel_area": 1930
+        },
+        {
+          "color": "green",
+          "name": "Deltoidi",
+          "x": 0.4395,
+          "y": 0.2016,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 678
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Deltoidi",
+          "x": 0.5392,
+          "y": 0.2799,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1611
+        },
+        {
+          "color": "green",
+          "name": "Dorsali",
+          "x": 0.4477,
+          "y": 0.2478,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 529
+        }
+      ]
+    },
+    "017": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Tricipiti",
+          "x": 0.542,
+          "y": 0.2796,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1464
+        },
+        {
+          "color": "green",
+          "name": "Bicipiti",
+          "x": 0.4458,
+          "y": 0.2565,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 636
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Bicipiti",
+          "x": 0.552,
+          "y": 0.2876,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1369
+        },
+        {
+          "color": "green",
+          "name": "Tricipiti",
+          "x": 0.4029,
+          "y": 0.2451,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 162
+        }
+      ]
+    },
+    "018": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Bicipiti",
+          "x": 0.5197,
+          "y": 0.2689,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3818
+        },
+        {
+          "color": "green",
+          "name": "Tricipiti",
+          "x": 0.4277,
+          "y": 0.1881,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 536
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Tricipiti",
+          "x": 0.5103,
+          "y": 0.2771,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3573
+        },
+        {
+          "color": "green",
+          "name": "Bicipiti",
+          "x": 0.5832,
+          "y": 0.1979,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 238
+        }
+      ]
+    },
+    "019": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.603,
+          "y": 0.506,
+          "source": "illustration_provisional"
+        },
+        {
+          "color": "green",
+          "name": "Obliqui esterni",
+          "x": 0.582,
+          "y": 0.318,
+          "source": "illustration_provisional"
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.284,
+          "y": 0.535,
+          "source": "illustration_provisional"
+        },
+        {
+          "color": "green",
+          "name": "Obliqui esterni",
+          "x": 0.471,
+          "y": 0.465,
+          "source": "illustration_provisional"
+        }
+      ]
+    },
+    "020": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.5907,
+          "y": 0.5071,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2140
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Ischiocrurali",
+          "x": 0.6103,
+          "y": 0.2855,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3548
+        },
+        {
+          "color": "green",
+          "name": "Quadricipiti",
+          "x": 0.4648,
+          "y": 0.4159,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 795
+        }
+      ]
+    },
+    "021": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.5341,
+          "y": 0.2048,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3634
+        },
+        {
+          "color": "green",
+          "name": "Adduttori",
+          "x": 0.5596,
+          "y": 0.4582,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 184
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Adduttori",
+          "x": 0.5414,
+          "y": 0.38,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4233
+        },
+        {
+          "color": "green",
+          "name": "Quadricipiti",
+          "x": 0.6406,
+          "y": 0.4805,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1275
+        }
+      ]
+    },
+    "022": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.5574,
+          "y": 0.3904,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 7346
+        },
+        {
+          "color": "green",
+          "name": "Gluteo",
+          "x": 0.4135,
+          "y": 0.3594,
+          "source": "automatic_provisional",
+          "ocr_score": 0.91,
+          "pixel_area": 447
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Gluteo",
+          "x": 0.4974,
+          "y": 0.2688,
+          "source": "automatic_provisional",
+          "ocr_score": 0.91,
+          "pixel_area": 3331
+        },
+        {
+          "color": "green",
+          "name": "Quadricipiti",
+          "x": 0.576,
+          "y": 0.4509,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 916
+        }
+      ]
+    },
+    "023": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Deltoidi Posteriori",
+          "x": 0.7889,
+          "y": 0.4502,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1286
+        },
+        {
+          "color": "green",
+          "name": "Pettorali",
+          "x": 0.3384,
+          "y": 0.3913,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1043
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Pettorali",
+          "x": 0.455,
+          "y": 0.374,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1967
+        },
+        {
+          "color": "green",
+          "name": "Deltoidi Posteriori",
+          "x": 0.3703,
+          "y": 0.3968,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 736
+        }
+      ]
+    },
+    "024": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Deltoidi Posteriori",
+          "x": 0.75,
+          "y": 0.4612,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3025
+        },
+        {
+          "color": "green",
+          "name": "Pettorali",
+          "x": 0.4499,
+          "y": 0.3604,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1051
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Pettorali",
+          "x": 0.7841,
+          "y": 0.4683,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2610
+        },
+        {
+          "color": "green",
+          "name": "Deltoidi Posteriori",
+          "x": 0.3539,
+          "y": 0.3956,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 820
+        }
+      ]
+    },
+    "025": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Bicipiti",
+          "x": 0.5792,
+          "y": 0.5396,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1198
+        },
+        {
+          "color": "green",
+          "name": "Deltoidi / Tricipiti",
+          "x": 0.4333,
+          "y": 0.2946,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 173
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Deltoidi / Tricipiti",
+          "x": 0.5778,
+          "y": 0.5578,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1134
+        },
+        {
+          "color": "green",
+          "name": "Bicipiti",
+          "x": 0.6132,
+          "y": 0.2188,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 295
+        }
+      ]
+    },
+    "026": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Tricipiti",
+          "x": 0.5799,
+          "y": 0.2382,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3684
+        },
+        {
+          "color": "green",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.4549,
+          "y": 0.2491,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 719
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.5817,
+          "y": 0.2151,
+          "source": "automatic_provisional",
+          "ocr_score": 0.92,
+          "pixel_area": 5422
+        },
+        {
+          "color": "green",
+          "name": "Tricipiti",
+          "x": 0.4284,
+          "y": 0.2016,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 858
+        }
+      ]
+    },
+    "027": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Tricipiti",
+          "x": 0.5906,
+          "y": 0.2487,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2736
+        },
+        {
+          "color": "green",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.6321,
+          "y": 0.3311,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 452
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.5515,
+          "y": 0.2452,
+          "source": "automatic_provisional",
+          "ocr_score": 0.92,
+          "pixel_area": 3614
+        },
+        {
+          "color": "green",
+          "name": "Tricipiti",
+          "x": 0.4142,
+          "y": 0.2385,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 385
+        }
+      ]
+    },
+    "028": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Ischiocrurali",
+          "x": 0.5316,
+          "y": 0.1975,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1461
+        },
+        {
+          "color": "green",
+          "name": "Quadricipiti / Glutei",
+          "x": 0.6007,
+          "y": 0.4497,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1046
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Quadricipiti / Glutei",
+          "x": 0.581,
+          "y": 0.4673,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1362
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.501,
+          "y": 0.5476,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 701
+        }
+      ]
+    },
+    "029": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Erettori Spinali",
+          "x": 0.5477,
+          "y": 0.3435,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1944
+        },
+        {
+          "color": "green",
+          "name": "Addominali",
+          "x": 0.621,
+          "y": 0.3765,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1276
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.5802,
+          "y": 0.3861,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1956
+        },
+        {
+          "color": "green",
+          "name": "Erettori Spinali",
+          "x": 0.4881,
+          "y": 0.4032,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 254
+        }
+      ]
+    },
+    "030": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Tricipiti",
+          "x": 0.5357,
+          "y": 0.5249,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1394
+        },
+        {
+          "color": "green",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.4843,
+          "y": 0.3344,
+          "source": "automatic_provisional",
+          "ocr_score": 0.92,
+          "pixel_area": 610
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.5146,
+          "y": 0.2498,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1804
+        },
+        {
+          "color": "green",
+          "name": "Tricipiti",
+          "x": 0.4016,
+          "y": 0.2218,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 310
+        }
+      ]
+    },
+    "031": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Bicipiti",
+          "x": 0.5598,
+          "y": 0.3453,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1251
+        },
+        {
+          "color": "green",
+          "name": "Pettorali / Tricipiti",
+          "x": 0.5431,
+          "y": 0.2704,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 861
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Pettorali / Tricipiti",
+          "x": 0.5144,
+          "y": 0.2228,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4278
+        },
+        {
+          "color": "green",
+          "name": "Bicipiti",
+          "x": 0.4417,
+          "y": 0.2177,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 392
+        }
+      ]
+    },
+    "032": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Tricipiti",
+          "x": 0.3052,
+          "y": 0.3162,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 901
+        },
+        {
+          "color": "green",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.3868,
+          "y": 0.4035,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 912
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.3716,
+          "y": 0.2757,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1196
+        },
+        {
+          "color": "green",
+          "name": "Tricipiti",
+          "x": 0.2583,
+          "y": 0.2735,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 319
+        }
+      ]
+    },
+    "033": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Ischiocrurali",
+          "x": 0.5332,
+          "y": 0.2735,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2396
+        },
+        {
+          "color": "green",
+          "name": "Quadricipiti",
+          "x": 0.4994,
+          "y": 0.4447,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1050
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.6659,
+          "y": 0.5236,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2719
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.6215,
+          "y": 0.5316,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 387
+        }
+      ]
+    },
+    "034": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Ischiocrurali",
+          "x": 0.5224,
+          "y": 0.2037,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1284
+        },
+        {
+          "color": "green",
+          "name": "Quadricipiti",
+          "x": 0.5995,
+          "y": 0.4492,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1084
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Quadricipiti / Gluteo",
+          "x": 0.599,
+          "y": 0.466,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1498
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.5015,
+          "y": 0.5495,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 828
+        }
+      ]
+    },
+    "035": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Erettori",
+          "x": 0.7906,
+          "y": 0.3899,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 835
+        },
+        {
+          "color": "green",
+          "name": "Addominali",
+          "x": 0.606,
+          "y": 0.455,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1337
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.6366,
+          "y": 0.4476,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1486
+        },
+        {
+          "color": "green",
+          "name": "Erettori",
+          "x": 0.579,
+          "y": 0.4105,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 468
+        }
+      ]
+    },
+    "036": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Lombari",
+          "x": 0.6459,
+          "y": 0.4814,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1210
+        },
+        {
+          "color": "green",
+          "name": "Obliqui",
+          "x": 0.2979,
+          "y": 0.4746,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 774
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Obliqui",
+          "x": 0.3719,
+          "y": 0.3719,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1236
+        },
+        {
+          "color": "green",
+          "name": "Lombari",
+          "x": 0.2955,
+          "y": 0.4449,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 240
+        }
+      ]
+    },
+    "037": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Flessori Anca",
+          "x": 0.3524,
+          "y": 0.4897,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2400
+        },
+        {
+          "color": "green",
+          "name": "Addominali",
+          "x": 0.457,
+          "y": 0.4583,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 976
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.4592,
+          "y": 0.4875,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2547
+        },
+        {
+          "color": "green",
+          "name": "Flessori Anca",
+          "x": 0.5641,
+          "y": 0.4959,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 392
+        }
+      ]
+    },
+    "038": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Obliqui",
+          "x": 0.5919,
+          "y": 0.5262,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 211
+        },
+        {
+          "color": "green",
+          "name": "Retto Addominale",
+          "x": 0.5658,
+          "y": 0.3464,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1592
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Retto Addominale",
+          "x": 0.552,
+          "y": 0.3274,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1406
+        },
+        {
+          "color": "green",
+          "name": "Obliqui",
+          "x": 0.4913,
+          "y": 0.3327,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 276
+        }
+      ]
+    },
+    "039": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Flessori Anca",
+          "x": 0.3803,
+          "y": 0.5227,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 788
+        },
+        {
+          "color": "green",
+          "name": "Gluteo",
+          "x": 0.5838,
+          "y": 0.5297,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 883
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Gluteo",
+          "x": 0.3876,
+          "y": 0.4999,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1182
+        },
+        {
+          "color": "green",
+          "name": "Flessori Anca",
+          "x": 0.583,
+          "y": 0.4118,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 233
+        }
+      ]
+    },
+    "040": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Bicipiti",
+          "x": 0.7934,
+          "y": 0.4895,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1259
+        },
+        {
+          "color": "green",
+          "name": "Deltoidi",
+          "x": 0.6434,
+          "y": 0.4441,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2027
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Deltoidi",
+          "x": 0.6431,
+          "y": 0.3854,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3220
+        },
+        {
+          "color": "green",
+          "name": "Bicipiti",
+          "x": 0.7263,
+          "y": 0.4466,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 374
+        }
+      ]
+    },
+    "041": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Bicipiti",
+          "x": 0.6847,
+          "y": 0.1894,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1926
+        },
+        {
+          "color": "green",
+          "name": "Pettorali",
+          "x": 0.6326,
+          "y": 0.2592,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 613
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Pettorali",
+          "x": 0.5003,
+          "y": 0.2988,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1680
+        },
+        {
+          "color": "green",
+          "name": "Bicipiti",
+          "x": 0.5749,
+          "y": 0.218,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 250
+        }
+      ]
+    },
+    "042": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Bicipiti",
+          "x": 0.8159,
+          "y": 0.332,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1050
+        },
+        {
+          "color": "green",
+          "name": "Pettorali",
+          "x": 0.7553,
+          "y": 0.3983,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 511
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Pettorali",
+          "x": 0.7072,
+          "y": 0.2567,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1570
+        },
+        {
+          "color": "green",
+          "name": "Bicipiti",
+          "x": 0.7252,
+          "y": 0.3392,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 322
+        }
+      ]
+    },
+    "043": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Pettorali / Tricipiti",
+          "x": 0.8005,
+          "y": 0.4476,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1942
+        },
+        {
+          "color": "green",
+          "name": "Deltoidi Posteriori",
+          "x": 0.6889,
+          "y": 0.4331,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 275
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Pettorali / Tricipiti",
+          "x": 0.7501,
+          "y": 0.3582,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2591
+        },
+        {
+          "color": "green",
+          "name": "Deltoidi Posteriori",
+          "x": 0.6277,
+          "y": 0.3584,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 429
+        }
+      ]
+    },
+    "044": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Pettorali",
+          "x": 0.7783,
+          "y": 0.4703,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2254
+        },
+        {
+          "color": "green",
+          "name": "Deltoidi Posteriori",
+          "x": 0.6792,
+          "y": 0.46,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 244
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Pettorali / Tricipiti",
+          "x": 0.7004,
+          "y": 0.3625,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3490
+        },
+        {
+          "color": "green",
+          "name": "Deltoidi Posteriori",
+          "x": 0.7698,
+          "y": 0.4189,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 387
+        }
+      ]
+    },
+    "045": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Tricipiti / Pettorali",
+          "x": 0.7623,
+          "y": 0.4708,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4209
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Tricipiti / Pettorali",
+          "x": 0.6946,
+          "y": 0.3429,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 6826
+        },
+        {
+          "color": "green",
+          "name": "Deltoidi Posteriori",
+          "x": 0.5845,
+          "y": 0.3049,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 150
+        }
+      ]
+    },
+    "046": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Pettorali / Tricipiti",
+          "x": 0.8012,
+          "y": 0.4756,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1871
+        },
+        {
+          "color": "green",
+          "name": "Deltoidi Posteriori",
+          "x": 0.7218,
+          "y": 0.4509,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 287
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Pettorali / Tricipiti",
+          "x": 0.7649,
+          "y": 0.395,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2397
+        },
+        {
+          "color": "green",
+          "name": "Deltoidi Posteriori",
+          "x": 0.7036,
+          "y": 0.369,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 271
+        }
+      ]
+    },
+    "047": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Pettorali / Tricipiti",
+          "x": 0.6972,
+          "y": 0.3379,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2983
+        },
+        {
+          "color": "green",
+          "name": "Deltoidi Posteriori",
+          "x": 0.5661,
+          "y": 0.3395,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 648
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Pettorali / Tricipiti",
+          "x": 0.62,
+          "y": 0.4552,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2534
+        },
+        {
+          "color": "green",
+          "name": "Deltoidi Posteriori",
+          "x": 0.7172,
+          "y": 0.4763,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 443
+        }
+      ]
+    },
+    "048": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Deltoidi / Tricipiti",
+          "x": 0.8081,
+          "y": 0.4795,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2638
+        },
+        {
+          "color": "green",
+          "name": "Dorsali",
+          "x": 0.7232,
+          "y": 0.453,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 464
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Deltoidi / Tricipiti",
+          "x": 0.7066,
+          "y": 0.3748,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 5100
+        },
+        {
+          "color": "green",
+          "name": "Dorsali",
+          "x": 0.6624,
+          "y": 0.3351,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 319
+        }
+      ]
+    },
+    "049": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Deltoidi / Tricipiti",
+          "x": 0.733,
+          "y": 0.4749,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2936
+        },
+        {
+          "color": "green",
+          "name": "Dorsali",
+          "x": 0.7107,
+          "y": 0.4223,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 507
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Deltoidi / Tricipiti",
+          "x": 0.6846,
+          "y": 0.3847,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3168
+        },
+        {
+          "color": "green",
+          "name": "Dorsali",
+          "x": 0.6588,
+          "y": 0.3335,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 696
+        }
+      ]
+    },
+    "050": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Tricipiti",
+          "x": 0.2835,
+          "y": 0.3525,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 971
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Tricipiti",
+          "x": 0.3961,
+          "y": 0.2075,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 680
+        },
+        {
+          "color": "green",
+          "name": "Bicipiti",
+          "x": 0.3267,
+          "y": 0.3185,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 201
+        }
+      ]
+    },
+    "051": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Pettorali / Tricipiti",
+          "x": 0.58,
+          "y": 0.2841,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4201
+        },
+        {
+          "color": "green",
+          "name": "Bicipiti",
+          "x": 0.4938,
+          "y": 0.2957,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 458
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Pettorali / Tricipiti",
+          "x": 0.5181,
+          "y": 0.2211,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 5078
+        },
+        {
+          "color": "green",
+          "name": "Bicipiti",
+          "x": 0.4462,
+          "y": 0.22,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 407
+        }
+      ]
+    },
+    "052": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Pettorali / Tricipiti",
+          "x": 0.5893,
+          "y": 0.2791,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4250
+        },
+        {
+          "color": "green",
+          "name": "Bicipiti",
+          "x": 0.4944,
+          "y": 0.3006,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 377
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Pettorali / Tricipiti",
+          "x": 0.5314,
+          "y": 0.2377,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4467
+        },
+        {
+          "color": "green",
+          "name": "Bicipiti",
+          "x": 0.449,
+          "y": 0.2285,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 423
+        }
+      ]
+    },
+    "053": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Dorsali / Trapezio",
+          "x": 0.5612,
+          "y": 0.3302,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2625
+        },
+        {
+          "color": "green",
+          "name": "Trapezio Superiore",
+          "x": 0.5608,
+          "y": 0.2492,
+          "source": "automatic_provisional",
+          "ocr_score": 0.94,
+          "pixel_area": 1234
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Dorsali / Trapezio",
+          "x": 0.5494,
+          "y": 0.3361,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2313
+        },
+        {
+          "color": "green",
+          "name": "Trapezio Superiore",
+          "x": 0.5476,
+          "y": 0.2632,
+          "source": "automatic_provisional",
+          "ocr_score": 0.94,
+          "pixel_area": 1230
+        }
+      ]
+    },
+    "054": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Flessori Avambraccio",
+          "x": 0.5647,
+          "y": 0.2744,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 461
+        },
+        {
+          "color": "green",
+          "name": "Dorsali",
+          "x": 0.4913,
+          "y": 0.2975,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 485
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Flessori Avambraccio",
+          "x": 0.4466,
+          "y": 0.1442,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 470
+        },
+        {
+          "color": "green",
+          "name": "Dorsali",
+          "x": 0.4823,
+          "y": 0.2969,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 476
+        }
+      ]
+    },
+    "055": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.5089,
+          "y": 0.2567,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 615
+        },
+        {
+          "color": "green",
+          "name": "Tricipiti",
+          "x": 0.4766,
+          "y": 0.1924,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 131
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.5437,
+          "y": 0.4044,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1785
+        }
+      ]
+    },
+    "056": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.6122,
+          "y": 0.3392,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1094
+        },
+        {
+          "color": "green",
+          "name": "Tricipiti",
+          "x": 0.6723,
+          "y": 0.2385,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 340
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.5057,
+          "y": 0.2137,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1095
+        },
+        {
+          "color": "green",
+          "name": "Tricipiti",
+          "x": 0.441,
+          "y": 0.1861,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 328
+        }
+      ]
+    },
+    "057": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.6159,
+          "y": 0.2049,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 744
+        },
+        {
+          "color": "green",
+          "name": "Tricipiti",
+          "x": 0.4225,
+          "y": 0.2355,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 247
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.6113,
+          "y": 0.1837,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 321
+        }
+      ]
+    },
+    "058": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.4834,
+          "y": 0.3563,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 526
+        },
+        {
+          "color": "green",
+          "name": "Tricipiti",
+          "x": 0.4487,
+          "y": 0.2784,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 433
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.4865,
+          "y": 0.2468,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 612
+        }
+      ]
+    },
+    "059": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.4765,
+          "y": 0.314,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1300
+        },
+        {
+          "color": "green",
+          "name": "Tricipiti",
+          "x": 0.3828,
+          "y": 0.2246,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 372
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.4497,
+          "y": 0.2173,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1094
+        },
+        {
+          "color": "green",
+          "name": "Tricipiti",
+          "x": 0.3654,
+          "y": 0.1795,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 561
+        }
+      ]
+    },
+    "060": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.3021,
+          "y": 0.3499,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2489
+        },
+        {
+          "color": "green",
+          "name": "Tricipiti",
+          "x": 0.4137,
+          "y": 0.3111,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 381
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.3343,
+          "y": 0.2569,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2086
+        },
+        {
+          "color": "green",
+          "name": "Tricipiti",
+          "x": 0.2297,
+          "y": 0.2761,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 325
+        }
+      ]
+    },
+    "061": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.3407,
+          "y": 0.359,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2244
+        },
+        {
+          "color": "green",
+          "name": "Tricipiti",
+          "x": 0.5542,
+          "y": 0.331,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 542
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Dorsali / Bicipiti",
+          "x": 0.2874,
+          "y": 0.2945,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2392
+        },
+        {
+          "color": "green",
+          "name": "Tricipiti",
+          "x": 0.4877,
+          "y": 0.283,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 736
+        }
+      ]
+    },
+    "062": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.5245,
+          "y": 0.259,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3346
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.5635,
+          "y": 0.4625,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 284
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.4974,
+          "y": 0.4881,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4159
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.4308,
+          "y": 0.5089,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 269
+        }
+      ]
+    },
+    "063": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.5015,
+          "y": 0.5012,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3756
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.432,
+          "y": 0.528,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 456
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.4935,
+          "y": 0.2273,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2336
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.531,
+          "y": 0.4015,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 198
+        }
+      ]
+    },
+    "064": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.5877,
+          "y": 0.5113,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2437
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.4886,
+          "y": 0.466,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 216
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.6096,
+          "y": 0.4743,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4220
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.4943,
+          "y": 0.5498,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 319
+        }
+      ]
+    },
+    "065": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.5312,
+          "y": 0.2869,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4055
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.4833,
+          "y": 0.5254,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1175
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.4993,
+          "y": 0.2873,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3976
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.5481,
+          "y": 0.5196,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 999
+        }
+      ]
+    },
+    "066": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.5896,
+          "y": 0.431,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1661
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.4896,
+          "y": 0.4533,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 501
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.5611,
+          "y": 0.3972,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1499
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.5008,
+          "y": 0.5623,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 733
+        }
+      ]
+    },
+    "067": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.5164,
+          "y": 0.2244,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1928
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.4881,
+          "y": 0.452,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 551
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.6249,
+          "y": 0.4901,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4564
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.4903,
+          "y": 0.583,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 885
+        }
+      ]
+    },
+    "068": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.5552,
+          "y": 0.3616,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3908
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.4804,
+          "y": 0.4718,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 508
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.4982,
+          "y": 0.2491,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4032
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.4568,
+          "y": 0.3755,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 396
+        }
+      ]
+    },
+    "069": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.3761,
+          "y": 0.1868,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2219
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.3885,
+          "y": 0.4573,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 892
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.4376,
+          "y": 0.4668,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2585
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.4411,
+          "y": 0.5505,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 126
+        }
+      ]
+    },
+    "070": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.3912,
+          "y": 0.2616,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2796
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.3773,
+          "y": 0.4595,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 323
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.4525,
+          "y": 0.4865,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 5838
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.4215,
+          "y": 0.5586,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 251
+        }
+      ]
+    },
+    "071": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Glutei",
+          "x": 0.5732,
+          "y": 0.4905,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1800
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.6312,
+          "y": 0.4844,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 871
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Glutei",
+          "x": 0.386,
+          "y": 0.5007,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1304
+        },
+        {
+          "color": "green",
+          "name": "Ischiocrurali",
+          "x": 0.5897,
+          "y": 0.4009,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 836
+        }
+      ]
+    },
+    "072": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Polpacci",
+          "x": 0.5186,
+          "y": 0.5019,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2566
+        },
+        {
+          "color": "green",
+          "name": "Tibiale Anteriore",
+          "x": 0.5568,
+          "y": 0.5369,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 221
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Polpacci",
+          "x": 0.468,
+          "y": 0.2693,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2901
+        },
+        {
+          "color": "green",
+          "name": "Tibiale Anteriore",
+          "x": 0.5098,
+          "y": 0.546,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 160
+        }
+      ]
+    },
+    "073": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.638,
+          "y": 0.4052,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1576
+        },
+        {
+          "color": "green",
+          "name": "Erettori",
+          "x": 0.5639,
+          "y": 0.3791,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 644
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.6368,
+          "y": 0.3915,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1229
+        },
+        {
+          "color": "green",
+          "name": "Erettori",
+          "x": 0.5906,
+          "y": 0.362,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 623
+        }
+      ]
+    },
+    "074": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.4384,
+          "y": 0.4665,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2036
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.3922,
+          "y": 0.5077,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1201
+        },
+        {
+          "color": "green",
+          "name": "Erettori",
+          "x": 0.4397,
+          "y": 0.5379,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 206
+        }
+      ]
+    },
+    "075": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.6812,
+          "y": 0.4238,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3108
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.4002,
+          "y": 0.487,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3007
+        },
+        {
+          "color": "green",
+          "name": "Erettori",
+          "x": 0.4548,
+          "y": 0.5295,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 470
+        }
+      ]
+    },
+    "076": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Gluteo",
+          "x": 0.5772,
+          "y": 0.4213,
+          "source": "automatic_provisional",
+          "ocr_score": 0.91,
+          "pixel_area": 2527
+        },
+        {
+          "color": "green",
+          "name": "Addominali",
+          "x": 0.4727,
+          "y": 0.3893,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 987
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Gluteo",
+          "x": 0.3114,
+          "y": 0.3707,
+          "source": "automatic_provisional",
+          "ocr_score": 0.91,
+          "pixel_area": 2866
+        },
+        {
+          "color": "green",
+          "name": "Addominali",
+          "x": 0.4794,
+          "y": 0.3969,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 834
+        }
+      ]
+    },
+    "077": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.7008,
+          "y": 0.4014,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3341
+        },
+        {
+          "color": "green",
+          "name": "Erettori",
+          "x": 0.594,
+          "y": 0.3507,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 560
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.7432,
+          "y": 0.3671,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4790
+        },
+        {
+          "color": "green",
+          "name": "Erettori",
+          "x": 0.5996,
+          "y": 0.3496,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 540
+        }
+      ]
+    },
+    "078": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.2712,
+          "y": 0.5083,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2581
+        },
+        {
+          "color": "green",
+          "name": "Erettori",
+          "x": 0.4881,
+          "y": 0.5117,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 132
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.5385,
+          "y": 0.3647,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1764
+        },
+        {
+          "color": "green",
+          "name": "Erettori",
+          "x": 0.5066,
+          "y": 0.5008,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 296
+        }
+      ]
+    },
+    "079": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.5649,
+          "y": 0.3289,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2145
+        },
+        {
+          "color": "green",
+          "name": "Obliqui",
+          "x": 0.5157,
+          "y": 0.3466,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 411
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.5494,
+          "y": 0.33,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2054
+        },
+        {
+          "color": "green",
+          "name": "Obliqui",
+          "x": 0.4969,
+          "y": 0.3428,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 320
+        }
+      ]
+    },
+    "080": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.5386,
+          "y": 0.2207,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4175
+        },
+        {
+          "color": "green",
+          "name": "Erettori",
+          "x": 0.4841,
+          "y": 0.2534,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 444
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.5236,
+          "y": 0.2041,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3298
+        },
+        {
+          "color": "green",
+          "name": "Erettori",
+          "x": 0.4663,
+          "y": 0.2653,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 236
+        }
+      ]
+    },
+    "081": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.5371,
+          "y": 0.2156,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4908
+        },
+        {
+          "color": "green",
+          "name": "Erettori",
+          "x": 0.4848,
+          "y": 0.2539,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 472
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Addominali",
+          "x": 0.5246,
+          "y": 0.2151,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3923
+        },
+        {
+          "color": "green",
+          "name": "Erettori",
+          "x": 0.4691,
+          "y": 0.263,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 394
+        }
+      ]
+    },
+    "082": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Deltoidi",
+          "x": 0.3902,
+          "y": 0.4763,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2932
+        },
+        {
+          "color": "green",
+          "name": "Addominali",
+          "x": 0.4996,
+          "y": 0.3978,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 712
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Deltoidi",
+          "x": 0.5962,
+          "y": 0.5192,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2002
+        },
+        {
+          "color": "green",
+          "name": "Addominali",
+          "x": 0.5653,
+          "y": 0.4328,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 776
+        }
+      ]
+    },
+    "083": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Deltoidi",
+          "x": 0.4155,
+          "y": 0.4997,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2208
+        },
+        {
+          "color": "green",
+          "name": "Addominali",
+          "x": 0.5026,
+          "y": 0.422,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 745
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Deltoidi",
+          "x": 0.4905,
+          "y": 0.5216,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1815
+        },
+        {
+          "color": "green",
+          "name": "Addominali",
+          "x": 0.4606,
+          "y": 0.4345,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 856
+        }
+      ]
+    },
+    "084": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Deltoidi",
+          "x": 0.5518,
+          "y": 0.4156,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 6221
+        },
+        {
+          "color": "green",
+          "name": "Addominali",
+          "x": 0.6417,
+          "y": 0.4333,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 478
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Deltoidi",
+          "x": 0.6412,
+          "y": 0.4165,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4565
+        },
+        {
+          "color": "green",
+          "name": "Addominali",
+          "x": 0.5682,
+          "y": 0.3336,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 562
+        }
+      ]
+    },
+    "085": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Dorsali",
+          "x": 0.5104,
+          "y": 0.341,
+          "source": "automatic_provisional",
+          "ocr_score": 0.92,
+          "pixel_area": 1621
+        },
+        {
+          "color": "green",
+          "name": "Pettorali",
+          "x": 0.5311,
+          "y": 0.2905,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 561
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Dorsali",
+          "x": 0.5155,
+          "y": 0.3277,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 978
+        },
+        {
+          "color": "green",
+          "name": "Pettorali",
+          "x": 0.5042,
+          "y": 0.285,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 427
+        }
+      ]
+    },
+    "086": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Dorsali",
+          "x": 0.4319,
+          "y": 0.3319,
+          "source": "automatic_provisional",
+          "ocr_score": 0.92,
+          "pixel_area": 2171
+        },
+        {
+          "color": "green",
+          "name": "Pettorali",
+          "x": 0.4782,
+          "y": 0.3327,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 422
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Dorsali",
+          "x": 0.352,
+          "y": 0.2942,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2142
+        },
+        {
+          "color": "green",
+          "name": "Pettorali",
+          "x": 0.4457,
+          "y": 0.3149,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 193
+        }
+      ]
+    },
+    "087": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Dorsali",
+          "x": 0.4809,
+          "y": 0.3354,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2756
+        },
+        {
+          "color": "green",
+          "name": "Pettorali",
+          "x": 0.5146,
+          "y": 0.3068,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 589
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Dorsali",
+          "x": 0.5523,
+          "y": 0.2711,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2771
+        },
+        {
+          "color": "green",
+          "name": "Pettorali",
+          "x": 0.6113,
+          "y": 0.3352,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 602
+        }
+      ]
+    },
+    "088": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Dorsali",
+          "x": 0.4502,
+          "y": 0.4709,
+          "source": "automatic_provisional",
+          "ocr_score": 0.92,
+          "pixel_area": 2059
+        },
+        {
+          "color": "green",
+          "name": "Pettorali",
+          "x": 0.4991,
+          "y": 0.4047,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1328
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Dorsali",
+          "x": 0.4963,
+          "y": 0.3459,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2747
+        },
+        {
+          "color": "green",
+          "name": "Pettorali",
+          "x": 0.5414,
+          "y": 0.3831,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 279
+        }
+      ]
+    },
+    "089": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Deltoidi",
+          "x": 0.5766,
+          "y": 0.3995,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 10495
+        },
+        {
+          "color": "green",
+          "name": "Dorsali",
+          "x": 0.5176,
+          "y": 0.27,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 861
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Deltoidi",
+          "x": 0.6862,
+          "y": 0.4027,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 7175
+        },
+        {
+          "color": "green",
+          "name": "Dorsali",
+          "x": 0.609,
+          "y": 0.2513,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1140
+        }
+      ]
+    },
+    "090": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Avambracci",
+          "x": 0.4237,
+          "y": 0.3548,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 21689
+        },
+        {
+          "color": "green",
+          "name": "Estensori",
+          "x": 0.4185,
+          "y": 0.5059,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 873
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Avambracci",
+          "x": 0.4087,
+          "y": 0.3454,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 18896
+        },
+        {
+          "color": "green",
+          "name": "Estensori",
+          "x": 0.4484,
+          "y": 0.4737,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2064
+        }
+      ]
+    },
+    "091": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Flessori Polso",
+          "x": 0.6117,
+          "y": 0.3265,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3352
+        },
+        {
+          "color": "green",
+          "name": "Estensori",
+          "x": 0.6846,
+          "y": 0.4848,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 184
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Flessori Polso",
+          "x": 0.6386,
+          "y": 0.3707,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 5031
+        },
+        {
+          "color": "green",
+          "name": "Estensori",
+          "x": 0.7048,
+          "y": 0.4866,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 203
+        }
+      ]
+    },
+    "092": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Trapezio",
+          "x": 0.5107,
+          "y": 0.3288,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 9751
+        },
+        {
+          "color": "green",
+          "name": "Deltoidi",
+          "x": 0.514,
+          "y": 0.2153,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 3979
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Trapezio",
+          "x": 0.5014,
+          "y": 0.3592,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 8968
+        },
+        {
+          "color": "green",
+          "name": "Deltoidi",
+          "x": 0.5073,
+          "y": 0.2582,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4248
+        }
+      ]
+    },
+    "093": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Deltoidi",
+          "x": 0.5058,
+          "y": 0.2746,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2030
+        },
+        {
+          "color": "green",
+          "name": "Pettorali",
+          "x": 0.4428,
+          "y": 0.1941,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 341
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Deltoidi",
+          "x": 0.5017,
+          "y": 0.2728,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2253
+        },
+        {
+          "color": "green",
+          "name": "Pettorali",
+          "x": 0.4312,
+          "y": 0.1947,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 411
+        }
+      ]
+    },
+    "094": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Erettori Spinali",
+          "x": 0.6811,
+          "y": 0.3847,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4853
+        },
+        {
+          "color": "green",
+          "name": "Addominali",
+          "x": 0.5389,
+          "y": 0.3627,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1316
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Erettori Spinali",
+          "x": 0.5951,
+          "y": 0.3141,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2829
+        },
+        {
+          "color": "green",
+          "name": "Addominali",
+          "x": 0.52,
+          "y": 0.4132,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1067
+        }
+      ]
+    },
+    "095": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Rotatori",
+          "x": 0.608,
+          "y": 0.3901,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 6149
+        },
+        {
+          "color": "green",
+          "name": "Obliqui",
+          "x": 0.4953,
+          "y": 0.3985,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 752
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Rotatori",
+          "x": 0.646,
+          "y": 0.3297,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 5365
+        },
+        {
+          "color": "green",
+          "name": "Obliqui",
+          "x": 0.518,
+          "y": 0.3808,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1405
+        }
+      ]
+    },
+    "096": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Polpacci",
+          "x": 0.5571,
+          "y": 0.2777,
+          "source": "automatic_provisional",
+          "ocr_score": 0.93,
+          "pixel_area": 2477
+        },
+        {
+          "color": "green",
+          "name": "Tibiali",
+          "x": 0.7409,
+          "y": 0.4764,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 373
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Polpacci",
+          "x": 0.579,
+          "y": 0.284,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2460
+        },
+        {
+          "color": "green",
+          "name": "Tibiali",
+          "x": 0.7693,
+          "y": 0.4863,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 572
+        }
+      ]
+    },
+    "097": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Gluteo",
+          "x": 0.5138,
+          "y": 0.2118,
+          "source": "automatic_provisional",
+          "ocr_score": 0.91,
+          "pixel_area": 1717
+        },
+        {
+          "color": "green",
+          "name": "Adduttori",
+          "x": 0.5584,
+          "y": 0.4482,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 266
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Gluteo",
+          "x": 0.5551,
+          "y": 0.1971,
+          "source": "automatic_provisional",
+          "ocr_score": 0.91,
+          "pixel_area": 1955
+        },
+        {
+          "color": "green",
+          "name": "Adduttori",
+          "x": 0.5995,
+          "y": 0.4387,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 492
+        }
+      ]
+    },
+    "098": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.5719,
+          "y": 0.4874,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2578
+        },
+        {
+          "color": "green",
+          "name": "Addominali",
+          "x": 0.5162,
+          "y": 0.2946,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1189
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.3721,
+          "y": 0.5283,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2567
+        },
+        {
+          "color": "green",
+          "name": "Addominali",
+          "x": 0.4654,
+          "y": 0.4683,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 1076
+        }
+      ]
+    },
+    "099": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.5178,
+          "y": 0.2911,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2000
+        },
+        {
+          "color": "green",
+          "name": "Adduttori",
+          "x": 0.5733,
+          "y": 0.434,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 489
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Quadricipiti",
+          "x": 0.2369,
+          "y": 0.4864,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 2565
+        },
+        {
+          "color": "green",
+          "name": "Adduttori",
+          "x": 0.4534,
+          "y": 0.5085,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 759
+        }
+      ]
+    },
+    "100": {
+      "a": [
+        {
+          "color": "red",
+          "name": "Dorsali",
+          "x": 0.5458,
+          "y": 0.4086,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4595
+        },
+        {
+          "color": "green",
+          "name": "Deltoidi",
+          "x": 0.4609,
+          "y": 0.3645,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 469
+        }
+      ],
+      "b": [
+        {
+          "color": "red",
+          "name": "Pettorali",
+          "x": 0.5353,
+          "y": 0.2218,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 4285
+        },
+        {
+          "color": "green",
+          "name": "Dorsali",
+          "x": 0.441,
+          "y": 0.1862,
+          "source": "automatic_provisional",
+          "ocr_score": 1.0,
+          "pixel_area": 573
+        }
+      ]
+    }
+  }
+}

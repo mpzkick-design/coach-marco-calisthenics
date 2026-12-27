@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101310">
+  <meta name="description" content="Coach Marco Biomechanics Lab: 100 exercises, two anatomical poses and iPhone videos. Available in Italian, German and English.">
+  <title>Coach Marco · Biomechanics Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="hero-fix.css">
+  <link rel="stylesheet" href="integration.css">
+  <link rel="stylesheet" href="muscle-callouts.css?v=9">
+  <script src="translations.js?v=11" defer></script>
+  <script src="exercise-locales.js?v=7" defer></script>
+  <script src="app.js?v=20" defer></script>
+<link rel="stylesheet" href="../bronze-theme.css?v=1"><link rel="stylesheet" href="../demo-player.css">
+<script defer src="../demo-player.js"></script>
+</head>
+<body><script src="../muscles.js"></script><script src="../movement-media.js"></script>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#inizio" aria-label="Coach Marco, torna all'inizio" data-i18n-aria="brandBack">
+      <span class="brand-medallion" aria-hidden="true">CM</span>
+      <span class="brand-wordmark"><strong>COACH MARCO</strong><small>BIOMECHANICS LAB</small></span>
+    </a>
+    <div class="header-actions">
+      <div class="language-picker" role="group" aria-label="Seleziona lingua" data-i18n-aria="languagePicker">
+        <button type="button" class="lang-btn active" data-lang="it" aria-pressed="true">IT</button>
+        <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <span class="private-pill" hidden><span class="status-dot"></span><span data-i18n="privatePreview">ANTEPRIMA PRIVATA</span></span>
+    </div>
+  </header>
+  <div class="coach-return"><a href="../index.html" aria-label="Torna all'app Coach Marco" data-i18n="backCoach">← TORNA A COACH MARCO</a></div>
+
+  <main id="inizio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="heroEyebrow">L'ATLANTE DEL MOVIMENTO</span></div>
+        <h1 id="hero-title" data-i18n-html="heroTitle">Il corpo in <em>movimento.</em><br>La tecnica in <em>evidenza.</em></h1>
+        <p class="hero-copy" data-i18n="heroCopy">100 esercizi illustrati, due posizioni per ogni movimento. Osserva i muscoli evidenziati, passa da INIZIO a FINE e controlla ogni dettaglio.</p>
+        <a href="#esercizi" class="primary-link"><span data-i18n="explore100">ESPLORA I 100 ESERCIZI</span> <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-figure" aria-hidden="true"><img src="media/100-1.webp" alt=""><span class="hero-figure-caption" data-i18n="heroMotto">FORZA · CONTROLLO · PRECISIONE</span></div>
+    </section>
+
+    <div class="metrics" aria-label="Riepilogo dell'atlante" data-i18n-aria="metricsTitle">
+      <div class="metric"><strong>100</strong><span data-i18n="exercises">ESERCIZI</span></div>
+      <div class="metric"><strong>200</strong><span data-i18n="poses">POSE</span></div>
+      <div class="metric"><strong>91</strong><span data-i18n="newAnimations">NUOVE ANIMAZIONI</span></div>
+      <div class="metric"><strong>iOS</strong><span data-i18n="compatibleVideos">VIDEO COMPATIBILI</span></div>
+    </div>
+
+
+
+    <section class="library-section" id="esercizi" aria-labelledby="library-title">
+      <div class="section-title-row">
+        <div><p class="section-kicker" data-i18n="libraryKicker">LA LIBRERIA · 01—100</p><h2 id="library-title" data-i18n="libraryTitle">Esplora gli esercizi</h2></div>
+        <button id="export-flags" class="outline-button" type="button">↗ <span id="export-label" data-i18n="copyCorrections">COPIA CORREZIONI</span> <span id="flag-count">0</span></button>
+      </div>
+
+      <div class="library-tools">
+        <label class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only" data-i18n="searchExercise">Cerca esercizio o muscolo</span><input type="search" id="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="Cerca esercizio, muscolo o nome in tedesco…" autocomplete="off"></label>
+        <div class="filter-row" role="group" aria-label="Filtra esercizi" data-i18n-aria="filterExercises">
+          <button type="button" class="filter active" data-filter="all" aria-pressed="true"><span data-i18n="all">TUTTI</span> <span>100</span></button>
+          <button type="button" class="filter" data-filter="calisthenics" aria-pressed="false" data-i18n="calisthenics">CALISTHENICS</button>
+          <button type="button" class="filter" data-filter="pesi" aria-pressed="false" data-i18n="weightsMachines">PESI & MACCHINE</button>
+          <button type="button" class="filter" data-filter="mobilita" aria-pressed="false" data-i18n="mobility">MOBILITÀ</button>
+          <button type="button" class="filter" data-filter="approvati" aria-pressed="false" data-i18n="approvedPlural">APPROVATI</button>
+          <button type="button" class="filter" data-filter="da-correggere" aria-pressed="false" data-i18n="needsCorrection">DA CORREGGERE</button>
+        </div>
+      </div>
+      <div class="grid-toolbar">
+        <p id="result-label" class="result-label" role="status" data-i18n="loadingExercises">Caricamento esercizi…</p>
+        <button id="approved-grid-toggle" class="approved-grid-toggle" type="button" aria-pressed="true">◉ NASCONDI NOMI · I COLORI RESTANO</button>
+      </div>
+      <div id="exercise-grid" class="exercise-grid" aria-live="polite"></div>
+      <div id="no-results" class="empty-state" hidden data-i18n="noResults">Nessun esercizio trovato. Prova un'altra ricerca o un filtro diverso.</div>
+    </section>
+  </main>
+
+  <footer class="footer"><span class="brand-foot">COACH MARCO <em>· BIOMECHANICS LAB</em></span></footer>
+
+  <div id="viewer" class="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
+    <div class="viewer-backdrop" data-close="true"></div>
+    <div class="viewer-shell">
+      <header class="viewer-header">
+        <div><p id="viewer-subtitle" class="viewer-subtitle">ESERCIZIO 001 / 100</p><h2 id="viewer-title" data-i18n="exerciseSingle">Esercizio</h2></div>
+        <div class="viewer-header-actions">
+          <div class="language-picker" role="group" aria-label="Seleziona lingua" data-i18n-aria="languagePicker">
+            <button type="button" class="lang-btn active" data-lang="it" aria-pressed="true">IT</button>
+            <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button id="viewer-close" class="close-button" type="button" aria-label="Chiudi esercizio" data-i18n-aria="closeExercise">✕</button>
+        </div>
+      </header>
+      <div class="viewer-body">
+        <div class="viewer-visual">
+          <div class="figure-box" id="figure-box"><img id="viewer-image" src="" alt="Posizione anatomica dell'esercizio" data-i18n-alt="exercisePose"><video id="viewer-video" preload="none" muted playsinline loop hidden></video><div id="anatomy-label-layer" class="anatomy-label-layer" aria-hidden="true" hidden><svg id="anatomy-leader-lines" xmlns="http://www.w3.org/2000/svg"></svg><div id="anatomy-labels"></div></div><div id="translated-poster" class="translated-poster" hidden></div></div>
+          <div class="play-controls" role="group" aria-label="Controlli di riproduzione" data-i18n-aria="playControls">
+            <button id="mode-auto" type="button" class="mode-button active" aria-pressed="true">▶ AUTO</button>
+            <button id="mode-start" type="button" class="mode-button" aria-pressed="false" data-i18n="start">INIZIO</button>
+            <button id="mode-end" type="button" class="mode-button" aria-pressed="false" data-i18n="end">FINE</button>
+            <button id="mode-video" type="button" hidden class="mode-button" aria-pressed="false">VIDEO</button>
+          </div>
+          <p id="phase-state" class="phase-state">ALTERNANZA AUTOMATICA · INIZIO</p>
+          <button id="labels-toggle" type="button" class="labels-toggle" aria-pressed="false">◎ MOSTRA NOMI DEI MUSCOLI</button>
+          <p id="labels-review-note" class="labels-review-note" hidden>Etichette indicative posizionate automaticamente: controlla la corrispondenza anatomica prima dell'uso didattico.</p>
+        </div>
+        <div class="viewer-info">
+          <div id="viewer-review" class="detail-badge" hidden>DA VALIDARE</div>
+          <h3 data-i18n="howRead">Come leggere questa scheda</h3>
+          <p id="viewer-description" class="description"></p>
+          <div class="muscle-guide"><div><span class="muscle-swatch red"></span><span data-i18n="red">ROSSO</span><small data-i18n="redGuide">Gruppo illustrato come contratto</small></div><div><span class="muscle-swatch green"></span><span data-i18n="green">VERDE</span><small data-i18n="greenGuide">Gruppo relativamente rilassato nello schema</small></div></div>
+          <div id="viewer-muscles" class="muscle-list"></div>
+          <div class="cue-card"><span class="cue-label" id="cue-label">POSIZIONE INIZIALE</span><p id="viewer-cue"></p></div>
+          <button id="flag-button" class="flag-button" type="button" aria-pressed="false">⚑ SEGNALA DA CORREGGERE</button>
+          <p class="micro-note" data-i18n="flagNote">Il segno di revisione resta soltanto su questo dispositivo. Puoi esportare l'elenco con «Copia correzioni».</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

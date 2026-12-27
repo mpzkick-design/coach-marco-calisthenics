@@ -1,0 +1,29 @@
+/* Shared Coach Marco palette. Home artwork and anatomical muscle colors stay intact. */
+:root{color-scheme:dark;--cm-black:#080808;--cm-panel:#151411;--cm-field:#0e0e0d;--cm-gold:#e3bd76;--cm-line:#55452c;--cm-cream:#f4ead5;--cm-muted:#c0b49e;--cm-metal:linear-gradient(110deg,#b98534 0%,#f2d69c 48%,#d7aa58 100%);--bg:var(--cm-black);--p:var(--cm-panel);--p2:#211d16;--line:var(--cm-line);--gold:var(--cm-gold);--txt:var(--cm-cream);--text:var(--cm-cream);--muted:var(--cm-muted)}
+html,body,body.embedded{background:var(--cm-black)!important;color:var(--cm-cream)!important}
+body>header,.top,.topbar,.bottom-nav{background:#0c0b09!important;border-color:var(--cm-line)!important}
+.panel,.level,.pricing-card,.picker-option,.tracker-panel,.tracker-total,.tracker-entry,.tracker-food,.item,.card,.exercise-card,.stat,.selection,.explorer,.stage,#bodyMetrics,dialog{background:linear-gradient(145deg,#1a1711,#10100e)!important;border-color:var(--cm-line)!important;color:var(--cm-cream)!important;box-shadow:0 6px 20px #0003}
+.primary,.stripe-link,.level.active,.set.done,.tracker-panel button[type=submit],.languages button.selected,.language-picker button.active{background:var(--cm-metal)!important;border-color:#c99c51!important;color:#171108!important;text-shadow:none!important}
+.primary:hover,.stripe-link:hover{filter:brightness(1.08)}
+.primary:disabled{filter:saturate(.25);opacity:.55}
+.secondary,.tabs button,.picker-chip,.filter-btn,.tracker-panel button,.selection-actions button,.viewbar button,.filters button,.restore{background:#211b12!important;border:1px solid var(--cm-line)!important;color:var(--cm-gold)!important}
+.tabs .active,.picker-chip.active,.filter-btn.active,.tracker-panel button[aria-pressed=true],.filters button[aria-pressed=true],.selection-actions button[aria-pressed=true]{background:#594323!important;color:#fff0d1!important;border-color:var(--cm-gold)!important}
+.bottom-nav button{background:transparent!important;color:var(--cm-muted)!important}.bottom-nav button.active{color:#f4cf88!important;background:#2a2113!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:var(--cm-field)!important;color:var(--cm-cream)!important;border-color:#77603c!important;accent-color:var(--cm-gold)}input::placeholder,textarea::placeholder{color:#aa9e89!important;opacity:1}
+input[type=checkbox],input[type=radio]{accent-color:var(--cm-gold)}
+p,.muted,.dose,.brand small,.count span,.note,.help,.gesture,.footer,#selectionHelp,#resultCount{color:var(--cm-muted)}
+h1,h2,h3,.level b,.exbody h3{color:var(--cm-cream)}.level.active b,.level.active small{color:#171108!important}
+.eyebrow,.count strong,.status,summary,.badge,.tracker-eyebrow,.tracker-total-line span,.brand-sub,.stat b,.hero h1 em,.number{color:var(--cm-gold)!important}
+.badge,.number,.demo,.note:not(.warn),.languages,.language-picker,.tracker-targets,.tracker-custom{background:#201b13!important;border-color:var(--cm-line)!important}
+.progress:not(.hero .progress){background:#30271b!important}.progress i,.tracker-bar i{background:var(--cm-metal)!important}.tracker-bar{background:#30271b!important}
+.set{background:#16130f;border-color:#68502e;color:var(--cm-cream)}.exercise,.note,.history div,.tracker-meal,.tracker-search,.footer{border-color:#4b3d28!important}
+.logo,.brand-medallion{background:var(--cm-metal)!important;color:#171108!important;border-color:var(--cm-gold)!important}
+.toast{background:#2b2113!important;color:#fff0d0!important;border:1px solid #b18b4d}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #f5d494!important;outline-offset:3px}
+#viewport{background:radial-gradient(ellipse at 50% 42%,#30291d,#12110e 70%)!important}.stage-top{color:var(--cm-gold)}
+/* Semantic warnings and anatomy overlays retain their own red/green colors. */
+
+#loading{background:#12110e!important;color:var(--cm-gold)!important}#list button{background:#211b12!important;color:var(--cm-cream)!important}#list button[aria-pressed=true]{border-color:var(--cm-gold)!important;background:#44321b!important}
+
+/* Keep active level styling gold despite the older red workout theme. */
+.levels .level.active{background:var(--cm-metal)!important;border-color:#c99c51!important;color:#171108!important}.levels .level.active b,.levels .level.active small{color:#171108!important}.training-mode-buttons button{-webkit-user-select:none;user-select:none;touch-action:manipulation}

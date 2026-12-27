@@ -1,0 +1,127 @@
+{
+  "pectoralis": {
+    "it": "Pettorale maggiore",
+    "de": "Großer Brustmuskel",
+    "en": "Pectoralis major"
+  },
+  "triceps": {
+    "it": "Tricipite brachiale",
+    "de": "Trizeps brachii",
+    "en": "Triceps brachii"
+  },
+  "deltoid": {
+    "it": "Deltoide",
+    "de": "Deltamuskel",
+    "en": "Deltoid"
+  },
+  "latissimus": {
+    "it": "Gran dorsale",
+    "de": "Breiter Rückenmuskel",
+    "en": "Latissimus dorsi"
+  },
+  "biceps": {
+    "it": "Bicipite brachiale",
+    "de": "Bizeps brachii",
+    "en": "Biceps brachii"
+  },
+  "quadriceps": {
+    "it": "Quadricipite femorale",
+    "de": "Quadrizeps",
+    "en": "Quadriceps femoris"
+  },
+  "gluteus": {
+    "it": "Grande gluteo",
+    "de": "Großer Gesäßmuskel",
+    "en": "Gluteus maximus"
+  },
+  "hamstrings": {
+    "it": "Ischiocrurali",
+    "de": "Ischiocrurale Muskulatur",
+    "en": "Hamstrings"
+  },
+  "rhomboids": {
+    "it": "Romboidi",
+    "de": "Rautenmuskeln",
+    "en": "Rhomboids"
+  },
+  "rectus": {
+    "it": "Retto dell’addome",
+    "de": "Gerader Bauchmuskel",
+    "en": "Rectus abdominis"
+  },
+  "obliques": {
+    "it": "Obliqui addominali",
+    "de": "Schräge Bauchmuskeln",
+    "en": "Abdominal obliques"
+  },
+  "forearm": {
+    "it": "Muscoli dell’avambraccio",
+    "de": "Unterarmmuskulatur",
+    "en": "Forearm muscles"
+  },
+  "calves": {
+    "it": "Gastrocnemio",
+    "de": "Zwillingswadenmuskel",
+    "en": "Gastrocnemius"
+  },
+  "serratus": {
+    "it": "Dentato anteriore",
+    "de": "Vorderer Sägemuskel",
+    "en": "Serratus anterior"
+  },
+  "hipflexors": {
+    "it": "Flessori dell’anca",
+    "de": "Hüftbeuger",
+    "en": "Hip flexors"
+  },
+  "trapezius": {
+    "it": "Trapezio",
+    "de": "Trapezmuskel",
+    "en": "Trapezius"
+  },
+  "glutemedius": {
+    "it": "Gluteo medio",
+    "de": "Mittlerer Gesäßmuskel",
+    "en": "Gluteus medius"
+  },
+  "supraspinatus": {
+    "it": "Sovraspinato",
+    "de": "Obergrätenmuskel",
+    "en": "Supraspinatus"
+  },
+  "brachialis": {
+    "it": "Brachiale",
+    "de": "Armbeuger",
+    "en": "Brachialis"
+  },
+  "adductors": {
+    "it": "Adduttori della coscia",
+    "de": "Adduktoren",
+    "en": "Hip adductors"
+  },
+  "spinalerectors": {
+    "it": "Erettori spinali",
+    "de": "Rückenstrecker",
+    "en": "Erector spinae"
+  },
+  "tensorfascia": {
+    "it": "Tensore fascia lata",
+    "de": "Tensor fasciae latae",
+    "en": "Tensor fasciae latae"
+  },
+  "soleus": {
+    "it": "Soleo",
+    "de": "Schollenmuskel",
+    "en": "Soleus"
+  },
+  "tibialisanterior": {
+    "it": "Tibiale anteriore",
+    "de": "Vorderer Schienbeinmuskel",
+    "en": "Tibialis anterior"
+  },
+  "rotatorcuff": {
+    "it": "Cuffia dei rotatori",
+    "de": "Rotatorenmanschette",
+    "en": "Rotator cuff"
+  }
+}

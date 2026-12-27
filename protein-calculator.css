@@ -1,0 +1,19 @@
+.protein-panel { margin: 16px 0; }
+.protein-panel h2 { margin: 0 0 8px; color: var(--gold); }
+.protein-panel h3 { margin: 16px 0 8px; }
+.protein-panel form { margin-top: 12px; }
+.protein-panel [hidden] { display: none !important; }
+.protein-panel .form-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+.protein-panel select, .protein-panel input[type=number], .protein-panel button { min-height: 44px; font-size: 1rem; }
+.protein-toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 8px 0; }
+.protein-toggle input { flex: 0 0 auto; width: 20px; height: 20px; accent-color: var(--gold); }
+.protein-panel button { padding: 8px 16px; border: 1px solid #96704b; border-radius: 10px; background: #39291f; color: #ffe5b2; font-weight: 700; }
+.protein-panel button:disabled { opacity: .55; }
+.protein-panel a { color: var(--gold); }
+.protein-progress { margin-top: 12px; }
+.protein-progress strong { color: var(--gold); }
+.protein-progress progress { width: 100%; height: 12px; accent-color: var(--gold); }
+.protein-week { margin: 10px 0 0; border-top: 1px solid #584334; padding-top: 10px; }
+.protein-week summary { color: var(--gold); padding: 8px 0; cursor: pointer; }
+.protein-week ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.protein-week li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid #584334; }

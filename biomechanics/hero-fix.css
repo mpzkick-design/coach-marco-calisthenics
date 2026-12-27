@@ -1,0 +1,28 @@
+/* Prevent the mobile hero from cropping the athlete out of the muscle-up. */
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) clamp(106px, 33vw, 145px);
+  }
+
+  .hero-figure {
+    width: 100%;
+    height: 295px;
+    overflow: hidden;
+    opacity: 1;
+  }
+
+  .hero-figure img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+    mix-blend-mode: normal;
+    opacity: .96;
+  }
+
+  .hero-figure::after {
+    background: linear-gradient(0deg, #0b100e 0%, transparent 12%);
+  }
+}

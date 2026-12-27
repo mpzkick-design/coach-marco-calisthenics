@@ -1,0 +1,19 @@
+.arena-panel h3{margin-top:1rem}
+.arena-stats,.arena-medals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.arena-stat,.arena-medals li,.arena-duel{border:1px solid #6c5238;border-radius:12px;padding:.7rem;overflow-wrap:anywhere}
+.arena-stat strong,.arena-stat span,.arena-medals small{display:block}
+.arena-stat strong,.arena-code{color:#efc67b;font-weight:750;font-size:1.2rem}
+.arena-medals{list-style:none;padding:0}
+.arena-medals li{display:flex;flex-direction:column;min-height:4.8rem;gap:.25rem}
+.arena-medals .earned{border-color:#dfb56d;background:#332517}
+.arena-medals .locked{color:#cec5b8}
+.arena-panel progress{width:100%;accent-color:#c69a56}
+.arena-ranking{padding:0;list-style:none}
+.arena-ranking li{display:flex;justify-content:space-between;gap:.6rem;padding:.5rem;border-bottom:1px solid #514333;overflow-wrap:anywhere}
+.arena-mine,.arena-nickname{color:#efc67b}
+.arena-actions,.arena-form{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.arena-form label{flex:1 1 10rem}
+.arena-form input{width:100%;box-sizing:border-box}
+.arena-panel button{min-height:44px}
+.arena-duel{margin:.6rem 0}
+.arena-panel details{padding:.5rem 0}
