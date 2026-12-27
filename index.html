@@ -341,7 +341,7 @@ function render(){
  }else if(view==='smart'){
   app.innerHTML='<section id="smartBuilder"></section>';SmartBuilder.mount($('smartBuilder'));
  }else if(view==='nutrition'){
-  app.innerHTML=`<section class="nutrition-view"><h1 class="view-title">${t.nav[2]}</h1><iframe id="nutritionFrame" allow="camera" title="${t.nav[2]}" src="./nutrition.html?v=129&embedded=1&lang=${data.lang}" loading="eager"></iframe></section>`;
+  app.innerHTML=`<section class="nutrition-view"><h1 class="view-title">${t.nav[2]}</h1><iframe id="nutritionFrame" allow="camera" title="${t.nav[2]}" src="./nutrition.html?v=130&embedded=1&lang=${data.lang}" loading="eager"></iframe></section>`;
  }else if(view==='progress'){
   const count=completedWorkouts(),sets=data.history.reduce((n,h)=>n+h.sets,0);
   app.innerHTML=`<h1 class="view-title">${t.nav[3]}</h1><div class="home-stats"><div class="panel"><strong>${count}</strong><span>${t.completed}</span></div><div class="panel"><strong>${sets}</strong><span>${t.done}</span></div></div><section class="panel"><h2>${t.workoutHistory}</h2>${data.history.length?`<ul class="progress-list">${data.history.slice().reverse().map(h=>`<li><b>${trainingModeName(h.trainingMode)} · ${t.levels[h.level]} · ${t.session} ${h.day?'B':'A'}</b><br>${new Date(h.date).toLocaleDateString(locale())} · ${h.sets} ${t.done}${h.duration?' · '+fmt(h.duration):''}</li>`).join('')}</ul>`:`<p>${t.empty}</p><button class="primary" onclick="go('workout')">${t.start}</button>`}</section>`;
