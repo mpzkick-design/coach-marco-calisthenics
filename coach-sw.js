@@ -1,4 +1,4 @@
-const CACHE = 'coach-marco-workout-v39';
+const CACHE = 'coach-marco-workout-v40';
 const SHELL = [
  './index.html', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
  './bronzi-home-hero.webp', './coach-marco-crest.webp', './coach-marco-bronzi-home.js?v=117', './coach-marco-bronzi-home.css?v=108',
