@@ -1,12 +1,12 @@
-const CACHE = 'coach-marco-workout-v133';
+const CACHE = 'coach-marco-workout-v134';
 const SHELL = [
  './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
- './bronzi-home-hero.webp', './coach-marco-crest.webp', './coach-marco-bronzi-home.js?v=133', './coach-marco-bronzi-home.css?v=133',
- './version.js?v=133', './install.js?v=133', './offline.js?v=133', './home-premium.css?v=133', './coach-mobile.css?v=133', './workout-log.js?v=133', './muscles.js', './movement-media.js',
- './smart-builder-exercises.js?v=133', './smart-builder-rules.js?v=133', './intelligent-progress.js?v=133', './arena.js?v=133', './arena.css?v=133', './smart-builder.js?v=133', './smart-builder.css?v=133',
- './demo-player.js?v=133', './demo-player.css', './exercises.js', './training-atlas.js?v=133', './training-atlas.css?v=133',
- './training-atlas-data.js?v=133', './training-modes.js?v=133', './body-profile.js?v=133', './account-training.js?v=133', './data-backup.js?v=133', './body-profile.css?v=133', './bronze-theme.css?v=133', './alternatives/live.css?v=133',
- './alternatives/catalog.js?v=133', './alternatives/engine.js?v=133', './alternatives/live.js?v=133'
+ './bronzi-home-hero.webp', './coach-marco-crest.webp', './coach-marco-bronzi-home.js?v=134', './coach-marco-bronzi-home.css?v=134',
+ './version.js?v=134', './install.js?v=134', './offline.js?v=134', './home-premium.css?v=134', './coach-mobile.css?v=134', './workout-log.js?v=134', './muscles.js', './movement-media.js',
+ './smart-builder-exercises.js?v=134', './smart-builder-rules.js?v=134', './intelligent-progress.js?v=134', './arena.js?v=134', './arena.css?v=134', './smart-builder.js?v=134', './smart-builder.css?v=134',
+ './demo-player.js?v=134', './demo-player.css', './exercises.js', './training-atlas.js?v=134', './training-atlas.css?v=134',
+ './training-atlas-data.js?v=134', './training-modes.js?v=134', './body-profile.js?v=134', './account-training.js?v=134', './data-backup.js?v=134', './body-profile.css?v=134', './bronze-theme.css?v=134', './alternatives/live.css?v=134',
+ './alternatives/catalog.js?v=134', './alternatives/engine.js?v=134', './alternatives/live.js?v=134'
 ];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(async cache=>{

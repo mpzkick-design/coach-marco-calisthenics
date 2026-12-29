@@ -1,7 +1,7 @@
 {
   "id": ".",
-  "name": "Coach Marco · Calisthenics",
-  "short_name": "Coach Marco",
+  "name": "Coach Fitness",
+  "short_name": "Coach Fitness",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
@@ -27,6 +27,6 @@
       "purpose": "maskable"
     }
   ],
-  "description": "Coach Marco Calisthenics: allenamenti a corpo libero, programmi personalizzati e nutrizione in italiano, tedesco e inglese.",
+  "description": "Coach Fitness: allenamenti a corpo libero, programmi personalizzati e nutrizione in italiano, tedesco e inglese.",
   "lang": "it"
 }

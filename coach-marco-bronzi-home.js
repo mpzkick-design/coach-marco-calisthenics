@@ -7,19 +7,19 @@
       artwork: 'I due Bronzi di Riace', create: 'Crea il mio programma', first: 'Inizia il primo allenamento',
       heading: 'Il mio allenamento', start: 'Inizia allenamento', resume: 'Continua allenamento',
       loading: 'Caricamento del programma…', unavailable: 'Programma al momento non disponibile.',
-      next: 'Prossima sessione', today: 'Oggi', tomorrow: 'Domani', exercises: 'Esercizi', progress: 'Progressi', stretching: 'Stretching'
+      next: 'Prossima sessione', today: 'Oggi', tomorrow: 'Domani', exercises: 'Esercizi', progress: 'Progressi', stretching: 'Stretching', science:'Scienza in palestra', scienceTitle:'Carichi pesanti, forza massimale vera', scienceBody:'201 adulti senza esperienza, 6 settimane di curl a cedimento: carichi da 8–12 ripetizioni hanno dato +1,12 kg di massimale rispetto a carichi da 20–30. Regola: per la forza massimale alza carico o difficoltà, non solo ripetizioni leggere. Limiti: giovani ~21 anni, un esercizio, 6 settimane. Fonte: Medicine & Science in Sports & Exercise, 18/12/2026.'
     },
     de: {
       artwork: 'Die beiden Bronzen von Riace', create: 'Meinen Trainingsplan erstellen', first: 'Erstes Training starten',
       heading: 'Mein Training', start: 'Training starten', resume: 'Training fortsetzen',
       loading: 'Trainingsplan wird geladen…', unavailable: 'Der Trainingsplan ist gerade nicht verfügbar.',
-      next: 'Nächste Einheit', today: 'Heute', tomorrow: 'Morgen', exercises: 'Übungen', progress: 'Fortschritt', stretching: 'Dehnen'
+      next: 'Nächste Einheit', today: 'Heute', tomorrow: 'Morgen', exercises: 'Übungen', progress: 'Fortschritt', stretching: 'Dehnen', science:'Wissenschaft im Training', scienceTitle:'Schwere Lasten, echte Maximalkraft', scienceBody:'201 Erwachsene ohne Erfahrung, 6 Wochen Curls bis zum Muskelversagen: 8–12 Wiederholungen brachten +1,12 kg Maximalkraft gegenüber 20–30. Regel: Für Maximalkraft Last oder Schwierigkeit erhöhen, nicht nur leichte Wiederholungen. Grenzen: ca. 21 Jahre, eine Übung, 6 Wochen. Quelle: Medicine & Science in Sports & Exercise, 18.12.2026.'
     },
     en: {
       artwork: 'The two Riace Bronzes', create: 'Create my program', first: 'Start your first workout',
       heading: 'My workout', start: 'Start workout', resume: 'Continue workout',
       loading: 'Loading your program…', unavailable: 'Your program is currently unavailable.',
-      next: 'Next session', today: 'Today', tomorrow: 'Tomorrow', exercises: 'Exercises', progress: 'Progress', stretching: 'Stretching'
+      next: 'Next session', today: 'Today', tomorrow: 'Tomorrow', exercises: 'Exercises', progress: 'Progress', stretching: 'Stretching', science:'Training science', scienceTitle:'Heavy loads, real maximal strength', scienceBody:'201 untrained adults, 6 weeks of curls to failure: 8–12 reps gained +1.12 kg maximal strength versus 20–30 reps. Rule: for maximal strength raise load or difficulty, not just light reps. Limits: age ~21, one exercise, 6 weeks. Source: Medicine & Science in Sports & Exercise, 18 Dec 2026.'
     }
   };
   const icons = {
@@ -44,8 +44,8 @@
           <img class="home-crest" src="./coach-marco-crest.webp" width="264" height="258" alt="Pugno ut Vincere">
         </div>
         <div class="home-brand">
-          <h1 id="homeTitle">Coach Marco</h1>
-          <p lang="en">Strength · Discipline · Calisthenics</p>
+          <h1 id="homeTitle">Coach Fitness</h1>
+          <p lang="en">Strength · Discipline · Fitness</p>
         </div>
       </section>
       <div class="home-content">
@@ -58,6 +58,7 @@
           <div class="home-workout-state" aria-live="polite"><p>${t.loading}</p></div>
           <button type="button" class="home-resume" data-home="workout" hidden><span></span>${icon('play')}</button>
         </section>
+        <details class="home-science" style="margin-top:16px;padding:16px;border:1px solid #6b5320;border-radius:16px;background:#17140e;color:#f5eee3"><summary style="cursor:pointer;font-weight:800;color:#e8bd69">${t.science}: ${t.scienceTitle}</summary><p style="line-height:1.55">${t.scienceBody}</p></details>
         <div class="home-shortcuts">
           ${['exercises', 'progress', 'stretching'].map(key => `
             <button type="button" data-home="${key}">${icon(key)}<span>${t[key]}</span></button>
