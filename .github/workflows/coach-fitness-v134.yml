@@ -1,0 +1,46 @@
+name: Coach Fitness v134 icone e pubblicazione
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/coach-fitness-v134.yml']
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: coach-fitness-v134
+  cancel-in-progress: false
+jobs:
+  pubblica:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Icone Coach Fitness C/F
+        run: |
+          curl -fsSL "https://muse.ai/files/1426036990604179/1640037494815233/eyufwncwb5ryfyetdikw6ss3/icone-coach-fitness.zip" -o /tmp/icone.zip
+          mkdir -p icons
+          unzip -o /tmp/icone.zip -d icons
+          test -s icons/icon-512.png
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add icons
+          git diff --cached --quiet || git commit -m "Icone Coach Fitness C/F v134"
+          git push
+      - name: Verifica versione
+        run: node --test tests/versioning.test.cjs
+      - name: Prepara il client
+        run: |
+          mkdir _site
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='_site/' --exclude='server/' --exclude='drizzle/' --exclude='tests/' --exclude='docs/' --exclude='package*.json' --exclude='README.md' --exclude='*.zip' --exclude='.env*' ./ _site/
+          grep -q "Coach Fitness" _site/index.html
+          grep -q "home-science" _site/coach-marco-bronzi-home.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
